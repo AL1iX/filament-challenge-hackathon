@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 import torch
 
+from dataset import default_synthetic_dir
 from diagnostics import indexed_isolated_axes
 from evaluate_baseline import save_rows
 from evaluate_pilot import load_tracked_record
@@ -121,7 +122,7 @@ def set_summaries(misses, seeds, targets):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--synthetic-dir", required=True, type=Path)
+    parser.add_argument("--synthetic-dir", type=Path, default=default_synthetic_dir())
     parser.add_argument("--split", required=True, type=Path)
     parser.add_argument("--model-dirs", required=True, nargs=3, type=Path)
     parser.add_argument("--output", required=True, type=Path)

@@ -1,8 +1,23 @@
 from io import BytesIO
-from pathlib import PurePosixPath
+import os
+from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
 from predict import read_stack
+
+
+def default_data_dir():
+    override = os.environ.get("FILAMENT_DATA_DIR")
+    if override:
+        return Path(override).expanduser().resolve()
+
+    project = Path(__file__).resolve().parents[2]
+    adjacent = project.parent / "Датасеты"
+    return adjacent if adjacent.is_dir() else project / "Датасеты"
+
+
+def default_synthetic_dir():
+    return default_data_dir() / "filament-synth-0.1"
 
 
 def read_synthetic_record(archive):

@@ -9,14 +9,14 @@ from zipfile import BadZipFile
 import numpy as np
 from PIL import Image, ImageTk
 
-from dataset import read_sequence
+from dataset import default_data_dir, read_sequence
 from predict import read_stack, segment_frame, write_mask
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEMO = ROOT.parent / "Датасеты" / "real-motility-assay" / "motility_assay_sequence_01.tif"
+DATASETS = default_data_dir()
+DEMO = DATASETS / "real-motility-assay" / "motility_assay_sequence_01.tif"
 DEMO_MASK = ROOT / "результаты" / "real_base.tif"
-DATASETS = ROOT.parent / "Датасеты"
 REFERENCE = "Эталон"
 PREDICTION = "Базовая модель"
 EXTERNAL = "Маска из файла"

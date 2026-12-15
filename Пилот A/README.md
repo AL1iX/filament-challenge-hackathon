@@ -14,11 +14,13 @@ python -m pip install -r requirements.txt
 
 На текущем Mac просмотрщик проверен с Python 3.14 от python.org и Tk 9. В `requirements.txt` также сохранены версии пакетов для Python 3.9–3.12. Выход — grayscale TIFF, 8 бит, значения 0 и 1. В Fiji маску удобно просматривать через **Image → Adjust → Brightness/Contrast → Set…**, с диапазоном 0–1.
 
+В стандартной раскладке папка `Датасеты` лежит рядом с клоном. Скрипты синтетики находят её автоматически. Для другого расположения укажи `FILAMENT_DATA_DIR` или передай `--synthetic-dir`. [Расположение данных](../DATA.md)
+
 ## Прогон на TIFF
 
 ```bash
 python src/predict.py \
-  --input ../Датасеты/real-motility-assay/motility_assay_sequence_01.tif \
+  --input '../../Датасеты/real-motility-assay/motility_assay_sequence_01.tif' \
   --output результаты/real_base.tif
 ```
 
@@ -28,7 +30,6 @@ python src/predict.py \
 
 ```bash
 python src/evaluate_pilot.py \
-  --synthetic-dir ../Датасеты/filament-synth-0.1 \
   --output результаты
 ```
 
@@ -50,7 +51,6 @@ python src/evaluate_pilot.py \
 
 ```bash
 .venv/bin/python src/evaluate_baseline.py \
-  --synthetic-dir '../Датасеты/filament-synth-0.1' \
   --split configs/synthetic_split.csv \
   --output 'результаты/синтетика-база'
 ```
@@ -73,7 +73,6 @@ python src/evaluate_pilot.py \
 
 ```bash
 .venv/bin/python src/sweep_threshold.py \
-  --synthetic-dir '../Датасеты/filament-synth-0.1' \
   --split configs/synthetic_split.csv \
   --baseline-dir 'результаты/синтетика-база' \
   --output 'результаты/подбор-порога'
@@ -96,12 +95,10 @@ python src/evaluate_pilot.py \
 ```bash
 .venv/bin/python -m pip install -r requirements-unet.txt
 .venv/bin/python src/train_unet.py \
-  --synthetic-dir '../Датасеты/filament-synth-0.1' \
   --split configs/synthetic_split.csv \
   --output 'результаты/unet'
 
 .venv/bin/python src/evaluate_unet.py \
-  --synthetic-dir '../Датасеты/filament-synth-0.1' \
   --split configs/synthetic_split.csv \
   --examples 'результаты/синтетика-база/examples.csv' \
   --model-dir 'результаты/unet' \
@@ -119,13 +116,11 @@ python src/evaluate_pilot.py \
 ```bash
 for seed in 20261216 20261217; do
   .venv/bin/python src/train_unet.py \
-    --synthetic-dir '../Датасеты/filament-synth-0.1' \
     --split configs/synthetic_split.csv \
     --output "результаты/unet/seed-$seed" --seed "$seed"
 done
 
 .venv/bin/python src/check_unet_seeds.py \
-  --synthetic-dir '../Датасеты/filament-synth-0.1' \
   --split configs/synthetic_split.csv \
   --model-dirs 'результаты/unet' 'результаты/unet/seed-20261216' 'результаты/unet/seed-20261217' \
   --output 'результаты/unet/проверка-seed'

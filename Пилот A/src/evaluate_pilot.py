@@ -8,7 +8,7 @@ import zipfile
 import numpy as np
 from PIL import Image, ImageDraw
 
-from dataset import read_synthetic_record
+from dataset import default_synthetic_dir, read_synthetic_record
 from diagnostics import axis_outcomes, isolated_axes, nearby_pairs, pair_outcomes
 from predict import DEFAULT_THRESHOLD, close_gaps, segment_frame, write_mask
 
@@ -153,7 +153,7 @@ def evaluate_record(root, record, destination, threshold):
 
 def main():
     parser = argparse.ArgumentParser(description="Paired development-set comparison of filament masks")
-    parser.add_argument("--synthetic-dir", type=Path, required=True, help="Directory with Sxxxx.zip archives")
+    parser.add_argument("--synthetic-dir", type=Path, default=default_synthetic_dir(), help="Directory with Sxxxx.zip archives")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--records", nargs="+", default=PILOT_RECORDS)
     parser.add_argument("--threshold", type=float, default=DEFAULT_THRESHOLD, help="Common threshold for all variants")

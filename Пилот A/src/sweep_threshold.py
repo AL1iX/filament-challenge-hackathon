@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
+from dataset import default_synthetic_dir
 from diagnostics import NEIGHBORS, axis_outcomes, isolated_axes, nearby_pairs, pair_state
 from evaluate_baseline import save_rows
 from evaluate_pilot import load_record, summarize
@@ -142,7 +143,7 @@ def render_cases(source, baseline_dir, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--synthetic-dir", required=True, type=Path)
+    parser.add_argument("--synthetic-dir", type=Path, default=default_synthetic_dir())
     parser.add_argument("--split", required=True, type=Path)
     parser.add_argument("--baseline-dir", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)

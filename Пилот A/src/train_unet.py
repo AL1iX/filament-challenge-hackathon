@@ -12,7 +12,7 @@ from torch import nn
 from torch.nn import functional as F
 from torch.utils.data import Dataset, DataLoader
 
-from dataset import read_sequence
+from dataset import default_synthetic_dir, read_sequence
 
 
 def records_by_split(manifest):
@@ -112,7 +112,7 @@ def select_device(requested):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--synthetic-dir", required=True, type=Path)
+    parser.add_argument("--synthetic-dir", type=Path, default=default_synthetic_dir())
     parser.add_argument("--split", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--epochs", type=int, default=8)

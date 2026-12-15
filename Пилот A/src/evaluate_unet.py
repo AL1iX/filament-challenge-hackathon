@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import torch
 
+from dataset import default_synthetic_dir
 from diagnostics import axis_outcomes, isolated_axes, nearby_pairs, pair_state
 from evaluate_baseline import save_rows
 from evaluate_pilot import load_record, summarize
@@ -139,7 +140,7 @@ def render_examples(model, device, source, examples, output, threshold):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--synthetic-dir", required=True, type=Path)
+    parser.add_argument("--synthetic-dir", type=Path, default=default_synthetic_dir())
     parser.add_argument("--split", required=True, type=Path)
     parser.add_argument("--examples", required=True, type=Path)
     parser.add_argument("--model-dir", required=True, type=Path)

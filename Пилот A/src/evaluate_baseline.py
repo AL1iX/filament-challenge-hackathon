@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
+from dataset import default_synthetic_dir
 from diagnostics import MIN_GAP_SAMPLES, NEIGHBORS, isolated_axes, nearby_pairs, pair_state
 from evaluate_pilot import load_record, score, summarize
 from predict import DEFAULT_THRESHOLD, read_stack, segment_frame, write_mask
@@ -139,7 +140,7 @@ def make_panel(source, output, kind, cases):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--synthetic-dir", type=Path, required=True)
+    parser.add_argument("--synthetic-dir", type=Path, default=default_synthetic_dir())
     parser.add_argument("--split", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
