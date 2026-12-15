@@ -1,0 +1,13 @@
+record,frame,kind,method,state
+S0027,23,gap,Reference,Connected
+S0027,23,gap,Classical 4.5,Anchor missing
+S0027,23,gap,U-Net 0.65,Disconnected
+S0031,17,gap,Reference,Connected
+S0031,17,gap,Classical 4.5,Anchor missing
+S0031,17,gap,U-Net 0.65,Connected
+S0058,0,bridge,Reference,Disconnected
+S0058,0,bridge,Classical 4.5,Connected
+S0058,0,bridge,U-Net 0.65,Disconnected
+S0020,4,bridge,Reference,Disconnected
+S0020,4,bridge,Classical 4.5,Connected
+S0020,4,bridge,U-Net 0.65,Connected

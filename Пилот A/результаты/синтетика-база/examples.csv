@@ -1,0 +1,5 @@
+kind,record,frame,y,x,radius,anchor1_y,anchor1_x,anchor2_y,anchor2_x,missed_axis_samples_or_extra_component_pixels
+gap,S0027,23,81,167,12,86,168,76,164,10
+gap,S0031,17,32,317,12,35,316,29,317,5
+bridge,S0058,0,262,366,9,261,368,263,365,130
+bridge,S0020,4,44,409,9,43,411,45,408,121

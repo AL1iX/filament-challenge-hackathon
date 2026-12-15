@@ -1,0 +1,21 @@
+record,frame,kind,threshold,state
+S0027,23,gap,2.5,Disconnected
+S0027,23,gap,3.0,Disconnected
+S0027,23,gap,3.5,Disconnected
+S0027,23,gap,4.0,Anchor missing
+S0027,23,gap,4.5,Anchor missing
+S0031,17,gap,2.5,Connected
+S0031,17,gap,3.0,Disconnected
+S0031,17,gap,3.5,Anchor missing
+S0031,17,gap,4.0,Anchor missing
+S0031,17,gap,4.5,Anchor missing
+S0058,0,bridge,2.5,Connected
+S0058,0,bridge,3.0,Connected
+S0058,0,bridge,3.5,Connected
+S0058,0,bridge,4.0,Connected
+S0058,0,bridge,4.5,Connected
+S0020,4,bridge,2.5,Connected
+S0020,4,bridge,3.0,Connected
+S0020,4,bridge,3.5,Connected
+S0020,4,bridge,4.0,Connected
+S0020,4,bridge,4.5,Connected

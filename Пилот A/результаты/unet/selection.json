@@ -1,0 +1,28 @@
+{
+  "validation_records": [
+    "S0005",
+    "S0009",
+    "S0021",
+    "S0025",
+    "S0039",
+    "S0047",
+    "S0055",
+    "S0060",
+    "S0065"
+  ],
+  "thresholds": [
+    0.25,
+    0.35,
+    0.45,
+    0.5,
+    0.55,
+    0.65,
+    0.75
+  ],
+  "selected_threshold": 0.65,
+  "criterion": "max mean Dice per record; ties nearest 0.5 then lower threshold",
+  "mean_delta_dice": 0.16273100000000001,
+  "median_delta_dice": 0.15830199999999994,
+  "records_won": 9,
+  "leave_one_record_out_mean_dice": 0.9242641181570801
+}
