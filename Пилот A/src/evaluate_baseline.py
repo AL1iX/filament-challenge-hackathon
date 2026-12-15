@@ -88,9 +88,9 @@ def evaluate_record(job):
     return summarize(record, 0, DEFAULT_THRESHOLD, len(frames), totals), best
 
 
-def save_rows(path, rows):
+def save_rows(path, rows, fieldnames=None):
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]) if fieldnames is None else fieldnames)
         writer.writeheader()
         writer.writerows(rows)
 

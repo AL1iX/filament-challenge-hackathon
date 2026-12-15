@@ -15,9 +15,9 @@ from dataset import default_synthetic_dir
 from diagnostics import indexed_isolated_axes
 from evaluate_baseline import save_rows
 from evaluate_pilot import load_tracked_record
-from evaluate_unet import dice_score, probabilities
+from evaluate_unet import dice_score
 from predict import read_stack
-from train_unet import SmallUNet, records_by_split, select_device
+from train_unet import SmallUNet, probabilities, records_by_split, select_device
 
 
 TARGETS = ("S0025", "S0055")
@@ -125,6 +125,7 @@ def main():
     parser.add_argument("--synthetic-dir", type=Path, default=default_synthetic_dir())
     parser.add_argument("--split", required=True, type=Path)
     parser.add_argument("--model-dirs", required=True, nargs=3, type=Path)
+    parser.add_argument("--validation-dir", type=Path, help="Baseline evaluation artifacts, including validation TIFFs")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--device", choices=("auto", "mps", "cpu"), default="auto")
     args = parser.parse_args()
@@ -132,7 +133,7 @@ def main():
     splits = records_by_split(args.split)
     if not set(TARGETS) <= set(splits["validation"]):
         parser.error("The requested diagnostic records must be in validation")
-    baseline = args.model_dirs[0]
+    baseline = args.validation_dir if args.validation_dir is not None else args.model_dirs[0]
     selection = json.loads((baseline / "selection.json").read_text())
     threshold = selection["selected_threshold"]
     if selection["validation_records"] != splits["validation"] or threshold != 0.65:
@@ -191,13 +192,16 @@ def main():
                            if row["method"] == "unet"}
     if any(sum(key[0] == record for key in misses[0]) != original_counts[record] for record in splits["validation"]):
         raise ValueError("Reference seed missed-axis counts differ from the published validation run")
-    save_rows(args.output / "original_axis_scores.csv", all_stats)
+    save_rows(args.output / "original_axis_scores.csv", all_stats, (
+        "record", "frame", "track_id", "seed", "axis_samples", "axis_max",
+        "axis_median", "axis_fraction", "reference_band_pixels", "band_hit_pixels",
+    ))
     save_rows(args.output / "validation_dice.csv", metric_rows)
     save_rows(args.output / "missed_axes.csv", [
         dict(record=record, frame=frame, track_id=track, **{f"miss_seed_{seed}": int((record, frame, track) in keys)
                                                           for seed, keys in zip(seeds, misses)})
         for record, frame, track in sorted(set.union(*misses))
-    ])
+    ], ("record", "frame", "track_id", *(f"miss_seed_{seed}" for seed in seeds)))
     summaries = set_summaries(misses, seeds, TARGETS)
     for row in summaries:
         row["mean_dice"] = mean(metric["dice"] for metric in metric_rows if metric["seed"] == row["seed"])
@@ -207,7 +211,10 @@ def main():
     highlights = []
     for cases in maps.values():
         ranked = sorted(cases, key=lambda case: (sum(s["axis_fraction"] == 0 for s in case[-1]), case[-1][0]["axis_max"]))
-        highlights.extend((ranked[0], ranked[-1]))
+        if ranked:
+            highlights.append(ranked[0])
+        if len(ranked) > 1:
+            highlights.append(ranked[-1])
     draw_maps(highlights, seeds, threshold, args.output / "score_examples.png")
     print(f"Missed in all three: {len(set.intersection(*misses))}; baseline misses: {len(misses[0])}", flush=True)
 

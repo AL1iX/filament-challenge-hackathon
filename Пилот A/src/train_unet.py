@@ -60,6 +60,16 @@ class SmallUNet(nn.Module):
         return self.logits(fine)
 
 
+@torch.inference_mode()
+def probabilities(model, frames, device):
+    output = []
+    for start in range(0, len(frames), 2):
+        images = np.stack([normalize_frame(frame) for frame in frames[start:start+2]])
+        batch = torch.from_numpy(images[:, None]).to(device)
+        output.append(model(batch).sigmoid().cpu().numpy()[:, 0])
+    return np.concatenate(output)
+
+
 class DevelopmentPatches(Dataset):
     def __init__(self, source, records, patch, seed):
         self.stacks = []

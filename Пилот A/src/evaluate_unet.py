@@ -17,21 +17,11 @@ from evaluate_baseline import save_rows
 from evaluate_pilot import load_record, summarize
 from predict import segment_frame, write_mask
 from sweep_threshold import anchor_state
-from train_unet import SmallUNet, normalize_frame, records_by_split, select_device
+from train_unet import SmallUNet, probabilities, records_by_split, select_device
 
 
 GRID = (0.25, 0.35, 0.45, 0.50, 0.55, 0.65, 0.75)
 CLASSICAL = 4.5
-
-
-@torch.inference_mode()
-def probabilities(model, frames, device):
-    output = []
-    for start in range(0, len(frames), 2):
-        images = np.stack([normalize_frame(frame) for frame in frames[start:start+2]])
-        batch = torch.from_numpy(images[:, None]).to(device)
-        output.append(model(batch).sigmoid().cpu().numpy()[:, 0])
-    return np.concatenate(output)
 
 
 def dice_score(prediction, truth):
@@ -145,8 +135,11 @@ def main():
     parser.add_argument("--examples", required=True, type=Path)
     parser.add_argument("--model-dir", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--threshold", type=float, help="Use a fixed probability threshold for reproduction")
     parser.add_argument("--device", choices=("auto", "mps", "cpu"), default="auto")
     args = parser.parse_args()
+    if args.threshold is not None and not 0 < args.threshold < 1:
+        parser.error("--threshold must be between 0 and 1")
     splits = records_by_split(args.split)
     config = json.loads((args.model_dir / "training_config.json").read_text())
     checkpoint = torch.load(args.model_dir / "unet.pt", map_location="cpu", weights_only=True)
@@ -173,7 +166,7 @@ def main():
             scores[record] = {threshold: dice_score(estimates >= threshold, truth) for threshold in GRID}
             np.save(cache / f"{record}.npy", estimates)
             print(f"{record}: validation inference complete", flush=True)
-        chosen = choose_threshold(scores, records)
+        chosen = choose_threshold(scores, records) if args.threshold is None else args.threshold
         print(f"Global threshold: {chosen:g}", flush=True)
         for record in records:
             frames, truth, curves = load_record(args.synthetic_dir, record)
@@ -208,7 +201,8 @@ def main():
     deltas = [row["delta_dice"] for row in paired]
     (args.output / "selection.json").write_text(json.dumps(dict(
         validation_records=records, thresholds=GRID, selected_threshold=chosen,
-        criterion="max mean Dice per record; ties nearest 0.5 then lower threshold",
+        criterion=("max mean Dice per record; ties nearest 0.5 then lower threshold"
+                   if args.threshold is None else "fixed threshold supplied by caller"),
         mean_delta_dice=mean(deltas), median_delta_dice=median(deltas),
         records_won=sum(delta > 0 for delta in deltas),
         leave_one_record_out_mean_dice=mean(row["held_record_dice"] for row in paired),

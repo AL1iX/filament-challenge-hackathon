@@ -2,35 +2,55 @@
 
 CPU-инструмент на Python. Из каждого кадра вычитается сглаженный фон, остаток слегка сглаживается и порогуется относительно медианы и робастной оценки разброса. После этого можно заполнить небольшие разрывы морфологическим замыканием. По умолчанию замыкание выключено. Алгоритм детерминирован и использует входные кадры для оценки фона и шума. Эталон используется только при оценке.
 
-## Установка на Mac
+## Быстрый запуск на Windows
 
-Из каталога `хакатон/Пилот A` запусти:
+Рекомендуем 64-битный Python 3.12 с поддержкой Tcl/Tk. Из корня репозитория в PowerShell:
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+```powershell
+Set-Location 'Пилот A'
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe src/viewer.py
 ```
 
-На текущем Mac просмотрщик проверен с Python 3.14 от python.org и Tk 9. В `requirements.txt` также сохранены версии пакетов для Python 3.9–3.12. Выход — grayscale TIFF, 8 бит, значения 0 и 1. В Fiji маску удобно просматривать через **Image → Adjust → Brightness/Contrast → Set…**, с диапазоном 0–1.
+Команды экспериментов ниже используют `python`. В PowerShell указывай `.\.venv\Scripts\python.exe` вместо `python`. В macOS используй `.venv/bin/python`. В IDE, если работаешь через неё, открой корень репозитория, выбери этот же интерпретатор и запускай `Пилот A/src/viewer.py`. Для скриптов экспериментов укажи рабочую папку `Пилот A` и аргументы из примеров. [Python и venv](https://docs.python.org/3/library/venv.html)
 
-В стандартной раскладке папка `Датасеты` лежит рядом с клоном. Скрипты синтетики находят её автоматически. Для другого расположения укажи `FILAMENT_DATA_DIR` или передай `--synthetic-dir`. [Расположение данных](../DATA.md)
+### macOS и Linux
+
+```bash
+cd 'Пилот A'
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python src/viewer.py
+```
+
+На macOS используй сборку Python с Tcl/Tk. На Linux Tcl/Tk может устанавливаться отдельно, например как пакет `python3-tk`. Для Windows и Linux U-Net по умолчанию использует CPU, на совместимом Mac выбирается Metal. Параметр `--device cpu` задаёт CPU явно. [PyTorch](https://pytorch.org/get-started/locally/)
+
+Папка `Датасеты` лежит рядом с клоном. Просмотрщик и скрипты синтетики находят её автоматически. Для другого расположения укажи `FILAMENT_DATA_DIR` или передай скрипту оценки `--synthetic-dir`. [Расположение данных](../DATA.md)
 
 ## Прогон на TIFF
 
-```bash
-python src/predict.py \
-  --input '../../Датасеты/real-motility-assay/motility_assay_sequence_01.tif' \
-  --output результаты/real_base.tif
+Команды выполняются из папки `Пилот A`. Изображение для прогона задаётся аргументом `--input`. Если датасет лежит в другом месте, укажи здесь свой путь.
+
+```text
+python src/predict.py --input "../../Датасеты/real-motility-assay/motility_assay_sequence_01.tif" --output "прогоны/real-classical.tif"
 ```
+
+Для обученной U-Net установи расширенные зависимости в том же окружении и укажи входной TIFF. По умолчанию используется сохранённый чекпойнт `unet.pt` и порог 0,65.
+
+```text
+python -m pip install -r requirements-unet.txt
+python src/predict_unet.py --input "../../Датасеты/real-motility-assay/motility_assay_sequence_01.tif" --output "прогоны/real-unet.tif"
+```
+
+Маску обеих моделей можно загрузить в просмотрщике кнопкой **Открыть маску**. Выход — grayscale TIFF, 8 бит, значения 0 и 1. В Fiji маску удобно просматривать через **Image → Adjust → Brightness/Contrast → Set…**, с диапазоном 0–1.
 
 Для варианта с замыканием добавь `--closing-radius 2` и укажи другой выходной файл. Параметр `--threshold` задаёт порог в единицах робастного масштаба сигнала. Значение по умолчанию — 3.
 
 ## Сравнение на синтетических данных
 
-```bash
-python src/evaluate_pilot.py \
-  --output результаты
+```text
+python src/evaluate_pilot.py --output "прогоны/классика-пилот"
 ```
 
 Вход — четыре ранее выбранные разработочные записи `S0001`, `S0018`, `S0053` и `S0067`. Архивы открываются напрямую. Можно указать другие записи через `--records S0001 S0018` и общий порог через `--threshold 4`. Используй отдельную папку вывода, чтобы сохранить предыдущий прогон. На каждой записи используются все кадры. Сравниваются одна исходная маска и два её варианта с замыканием, радиус 1 и 2 px.
@@ -49,10 +69,8 @@ python src/evaluate_pilot.py \
 
 Запуск из папки `Пилот A`.
 
-```bash
-.venv/bin/python src/evaluate_baseline.py \
-  --split configs/synthetic_split.csv \
-  --output 'результаты/синтетика-база'
+```text
+python src/evaluate_baseline.py --split configs/synthetic_split.csv --output "прогоны/синтетика-база"
 ```
 
 Для всех 72 записей сохраняются маски с фиксированным порогом 3 и радиусом замыкания 0. Пиксельные метрики и локальные примеры строятся только для разработки. Эталоны валидации и теста в этом прогоне не читаются.
@@ -67,15 +85,12 @@ python src/evaluate_pilot.py \
 
 ### Сравнение порогов
 
-Для отдельного TIFF укажи `--threshold 3.5` среди аргументов `src/predict.py`. В PyCharm аргумент добавляется в **Run → Edit Configurations → Script parameters**, вместе с путями `--input` и `--output`. Больший порог строже отбрасывает слабый сигнал. Единица порога задаётся робастной оценкой разброса сигнала после вычитания фона.
+Для отдельного TIFF укажи `--threshold 3.5` среди аргументов `src/predict.py`. Передай его в командной строке вместе с путями `--input` и `--output`. Больший порог строже отбрасывает слабый сигнал. Единица порога задаётся робастной оценкой разброса сигнала после вычитания фона.
 
-Сравнение на фиксированных 45 записях разработки запускается из `Пилот A`.
+Для сравнения порогов сначала запусти базовый прогон из предыдущего раздела: скрипту нужны его TIFF-маски.
 
-```bash
-.venv/bin/python src/sweep_threshold.py \
-  --split configs/synthetic_split.csv \
-  --baseline-dir 'результаты/синтетика-база' \
-  --output 'результаты/подбор-порога'
+```text
+python src/sweep_threshold.py --split configs/synthetic_split.csv --baseline-dir "прогоны/синтетика-база" --output "прогоны/подбор-порога"
 ```
 
 [Сводка](результаты/подбор-порога/summary.csv) · [Метрики по записям](результаты/подбор-порога/record_metrics.csv) · [Парные переходы относительно порога 3](результаты/подбор-порога/paired_transitions.csv) · [Те же четыре окна](результаты/подбор-порога/fixed_windows.png)
@@ -90,20 +105,16 @@ python src/evaluate_pilot.py \
 
 Два уровня уменьшения разрешения, каналы 16/32/64, BCE + Dice, AdamW, восемь эпох. На каждой эпохе из каждого кадра разработки берётся случайный участок 128×128. Половина попыток ориентируется на фон и нити равномерно, вторая половина — на случайную отмеченную точку нити при наличии такой точки. Повороты и отражения применяются одинаково к кадру и маске. На валидации сеть обрабатывает кадр целиком. Используется только последний чекпойнт фиксированного бюджета. [U-Net](https://arxiv.org/abs/1505.04597) · [nnU-Net](https://www.nature.com/articles/s41592-020-01008-z)
 
-Запуск из `Пилот A`. На этом Mac обучение и оценка выполнялись на Metal, флаг `--device auto` также допускает CPU.
+Из `Пилот A` можно повторить оценку сохранённой модели с порогом 0,65 или обучить новую копию модели. Выходные файлы экспериментов хранятся в локальной папке `прогоны`.
 
-```bash
-.venv/bin/python -m pip install -r requirements-unet.txt
-.venv/bin/python src/train_unet.py \
-  --split configs/synthetic_split.csv \
-  --output 'результаты/unet'
-
-.venv/bin/python src/evaluate_unet.py \
-  --split configs/synthetic_split.csv \
-  --examples 'результаты/синтетика-база/examples.csv' \
-  --model-dir 'результаты/unet' \
-  --output 'результаты/unet'
+```text
+python -m pip install -r requirements-unet.txt
+python src/evaluate_unet.py --split configs/synthetic_split.csv --examples "результаты/синтетика-база/examples.csv" --model-dir "результаты/unet" --output "прогоны/валидация-архивной-unet" --threshold 0.65
+python src/train_unet.py --split configs/synthetic_split.csv --output "прогоны/unet-local"
+python src/evaluate_unet.py --split configs/synthetic_split.csv --examples "результаты/синтетика-база/examples.csv" --model-dir "прогоны/unet-local" --output "прогоны/unet-local"
 ```
+
+В последней команде порог подбирается на валидации. Для воспроизведения опубликованного сравнения используй сохранённые веса и команду с фиксированным порогом. Числа могут незначительно отличаться между CPU и Metal.
 
 [Сводка](результаты/unet/summary.csv) · [Метрики по записям](результаты/unet/validation_metrics.csv) · [Парные переходы](результаты/unet/paired_transitions.csv) · [Выбор порога](результаты/unet/selection.json) · [Знакомые четыре окна разработки](результаты/unet/fixed_windows.png)
 
@@ -113,33 +124,17 @@ python src/evaluate_pilot.py \
 
 Повторы с seed 20261216 и 20261217 используют те же 45 записей, архитектуру, восемь эпох и параметры обучения. Seed меняет инициализацию, порядок батчей и случайные вырезки и аугментации. Порог 0,65 во всех трёх запусках фиксирован. Сравнение проводится на тех же девяти валидационных записях. Тестовые TIFF не читаются.
 
-```bash
-for seed in 20261216 20261217; do
-  .venv/bin/python src/train_unet.py \
-    --split configs/synthetic_split.csv \
-    --output "результаты/unet/seed-$seed" --seed "$seed"
-done
+Сначала выполни оценку сохранённых весов с фиксированным порогом из предыдущего раздела. Она запишет маски, нужные для сравнения seed. Затем проверь три опубликованных чекпойнта на том же устройстве, на котором повторил оценку.
 
-.venv/bin/python src/check_unet_seeds.py \
-  --split configs/synthetic_split.csv \
-  --model-dirs 'результаты/unet' 'результаты/unet/seed-20261216' 'результаты/unet/seed-20261217' \
-  --output 'результаты/unet/проверка-seed'
+```text
+python src/check_unet_seeds.py --split configs/synthetic_split.csv --model-dirs "результаты/unet" "результаты/unet/seed-20261216" "результаты/unet/seed-20261217" --validation-dir "прогоны/валидация-архивной-unet" --output "прогоны/проверка-seed"
 ```
 
-Оси сопоставляются по записи, кадру и ID трека. Полный пропуск оси означает, что ни одному отсчёту вдоль неё сеть не дала балл ≥0,65. Проверка эталонной полосы радиусом 2,5 px вокруг оси отдельно показывает, остались ли предсказанные пиксели сбоку. Цветовая шкала карт общая для всех запусков. [Все исходные случаи S0025](результаты/unet/проверка-seed/S0025_scores.png) · [Все исходные случаи S0055](результаты/unet/проверка-seed/S0055_scores.png) · [Совпадения по ID](результаты/unet/проверка-seed/missed_axes.csv)
+При повторном обучении меняй `--seed` и указывай отдельную папку вывода для каждого запуска. Оси сопоставляются по записи, кадру и ID трека. Полный пропуск означает, что ни одному отсчёту оси сеть не дала балл ≥0,65. Проверка эталонной полосы отдельно показывает, остались ли предсказанные пиксели сбоку. [S0025](результаты/unet/проверка-seed/S0025_scores.png) · [S0055](результаты/unet/проверка-seed/S0055_scores.png) · [Совпадения по ID](результаты/unet/проверка-seed/missed_axes.csv)
 
-## Покадровый просмотр из IntelliJ IDEA
+## Покадровый просмотр
 
-Открой папку `хакатон/Пилот A` как отдельный проект в IntelliJ IDEA. Для запуска через меню один раз добавь инструмент в **Settings → Tools → External Tools → +**. [Справка IntelliJ IDEA](https://www.jetbrains.com/help/idea/configuring-third-party-tools.html)
-
-| Поле | Значение |
-|---|---|
-| Name | Просмотрщик филаментов |
-| Program | `$ProjectFileDir$/.venv/bin/python` |
-| Arguments | `"$ProjectFileDir$/src/viewer.py"` |
-| Working directory | `$ProjectFileDir$` |
-
-После сохранения запускай просмотрщик через **Tools → External Tools → Просмотрщик филаментов**. Создай `.venv` по инструкции выше и проверь, что у Python есть `tkinter`.
+Открой `src/viewer.py` из терминала или редактора с интерпретатором проекта. Окно одинаково принимает TIFF и архивы синтетики при запуске из PyCharm, VS Code или командной строки.
 
 При запуске без аргументов загружаются реальный TIFF и сохранённая базовая маска. Можно переключать кадры стрелками, ползунком и кнопкой **Пуск**. Бирюзовый слой показывает текущую маску, оранжевый — маску предыдущего кадра. Автоконтраст выбирает один диапазон яркости для всего стека. Настройка яркости действует на отображение, TIFF не перезаписывается.
 
