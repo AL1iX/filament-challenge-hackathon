@@ -26,11 +26,13 @@
 
 ## Как повторить
 
-Проверено на Windows, Python 3.12.10, PyTorch 2.15.0, CPU. Версия пилота — `4fd5782`, веса — `результаты/unet/unet.pt`. Команды PowerShell из папки `Пилот A` для окружения `.venv` и [стандартного расположения данных](../../../DATA.md).
+Первый прогон выполнен на версии пилота `4fd5782` с весами `результаты/unet/unet.pt`. В чистом клоне `3cae71f` на Windows с тем же окружением (Python 3.12.10, PyTorch 2.15.0, CPU) все три иллюстрации и оба стека масок совпали попиксельно с исходными результатами.
+
+Запускайте команды PowerShell из папки `Пилот A`. В [стандартной раскладке](../../../DATA.md) папка `Датасеты` лежит рядом с репозиторием. Если она находится внутри репозитория, используйте в аргументе `--input` путь `../Датасеты/real-motility-assay/motility_assay_sequence_01.tif`.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-unet.txt
-.\.venv\Scripts\python.exe src/real_examples.py --input "../Датасеты/real-motility-assay/motility_assay_sequence_01.tif"
+.\.venv\Scripts\python.exe src/real_examples.py --input "../../Датасеты/real-motility-assay/motility_assay_sequence_01.tif"
 ```
 
 [Скрипт](../../src/real_examples.py) сохраняет три PNG в `результаты/real` и полные бинарные стеки `classical.tif` и `unet.tif` в локальную папку `результаты/real/masks`. Для отдельного прогона можно указать `--output` с другим каталогом.
