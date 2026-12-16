@@ -66,7 +66,10 @@ def probabilities(model, frames, device):
     for start in range(0, len(frames), 2):
         images = np.stack([normalize_frame(frame) for frame in frames[start:start+2]])
         batch = torch.from_numpy(images[:, None]).to(device)
-        output.append(model(batch).sigmoid().cpu().numpy()[:, 0])
+        height, width = batch.shape[-2:]
+        if height % 4 or width % 4:
+            batch = F.pad(batch, (0, (-width) % 4, 0, (-height) % 4), mode="replicate")
+        output.append(model(batch).sigmoid().cpu().numpy()[:, 0, :height, :width])
     return np.concatenate(output)
 
 

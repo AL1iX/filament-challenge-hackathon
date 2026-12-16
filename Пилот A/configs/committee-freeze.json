@@ -1,0 +1,51 @@
+{
+  "name": "Track A local holdout",
+  "primary_method": "equal arithmetic mean of three U-Net sigmoid maps",
+  "comparison": "three individual members at the same cutoff, for diagnosis",
+  "threshold": 0.65,
+  "threshold_rule": "score >= cutoff",
+  "device": "cpu",
+  "normalization": "per-frame P10 and P99.5 and clipping as implemented in normalize_frame",
+  "split_sha256": "60264ac52cdc9c3198fdc5d9b5bbb5f601a02564098db04cdae792c3da8eb6ae",
+  "holdout_records": [
+    "S0003",
+    "S0007",
+    "S0010",
+    "S0014",
+    "S0017",
+    "S0024",
+    "S0026",
+    "S0029",
+    "S0033",
+    "S0038",
+    "S0042",
+    "S0048",
+    "S0051",
+    "S0052",
+    "S0061",
+    "S0064",
+    "S0068",
+    "S0071"
+  ],
+  "weights": [
+    "unet.pt",
+    "seed-20261216/unet.pt",
+    "seed-20261217/unet.pt"
+  ],
+  "weights_sha256": [
+    "05641f22eaea58f9ee61abdf9040ff1633c77d9c15760f9c1e298e21b3e1b0b5",
+    "e7c63c976ae0c331a5f7cae65ad0e0e4e87c3c0d995be8376dd3e84c7442ad66",
+    "a4532bdf9adeefc637a81814b482ad82f59ddf1063dbf5b2219afd02eaf19200"
+  ],
+  "metrics": [
+    "Dice",
+    "IoU",
+    "Precision",
+    "Recall",
+    "axis gaps",
+    "axis misses",
+    "false bridges"
+  ],
+  "aggregation": "equal weight per record for pixel metrics; sum counts with denominators for axis and pair diagnostics",
+  "use": "final internal assessment of frozen decision; no model or cutoff selection on these records"
+}
