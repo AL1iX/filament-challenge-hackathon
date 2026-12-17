@@ -1,0 +1,31 @@
+{
+  "split": "test",
+  "records": [
+    "S0003",
+    "S0007",
+    "S0010",
+    "S0014",
+    "S0017",
+    "S0024",
+    "S0026",
+    "S0029",
+    "S0033",
+    "S0038",
+    "S0042",
+    "S0048",
+    "S0051",
+    "S0052",
+    "S0061",
+    "S0064",
+    "S0068",
+    "S0071"
+  ],
+  "seeds": [
+    "seed_20261215",
+    "seed_20261216",
+    "seed_20261217"
+  ],
+  "aggregation": "equal arithmetic mean of sigmoid scores",
+  "threshold": 0.65,
+  "device": "cpu"
+}
