@@ -1,3 +1,7 @@
 * text=auto
 *.csv text eol=lf
+# Сохраняем исходные байты файлов, проверяемых по SHA-256.
+"Пилот B/static/**" -text
+"Пилот B/static/**/*.pt" binary
+"Пилот B/static/**/*.png" binary
 /Bishop-Pattern-Recognition-and-Machine-Learning-2006.md -text -diff
