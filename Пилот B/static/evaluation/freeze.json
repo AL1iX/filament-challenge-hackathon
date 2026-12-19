@@ -1,0 +1,16 @@
+{
+  "method": "static",
+  "created": "2026-12-19T22:26:59.657025+05:00",
+  "selection": "stage 12 validation micro-F1@3",
+  "files": {
+    "src/heatmap.py": "f5e546c07fac698698eb05526d1b8e728cd966e2dbf971ab0421b607752a7707",
+    "src/predict.py": "b7c08d45a101685418e1d2e436da8075451dd300ef13aa631825ce36fbe8193d",
+    "configs/static.json": "38f6c6400c538384cc3da6279d23b16e499a4818578278500f3444db8c00b6b9",
+    "configs/synthetic_split.csv": "60264ac52cdc9c3198fdc5d9b5bbb5f601a02564098db04cdae792c3da8eb6ae",
+    "weights/static.pt": "54fcc377436313a4b50257bb537f37a9b51305ae34626e679ac40d7e9e516331"
+  },
+  "split": "60264ac52cdc9c3198fdc5d9b5bbb5f601a02564098db04cdae792c3da8eb6ae",
+  "validation": "f0f53b6e9d5d4ce7b39ba2495d587fe35ee57544a732bf5f2d400994aef7333b",
+  "metrics": "dda74ac4657c5e2e5f41a6d3fcaa9be4650868b4d6c41d9d831522cb06a8ab6f",
+  "reference": "ca5d6049f4fdf857848cca525cd587db017cc49e1109489f427cbba918671a4b"
+}
