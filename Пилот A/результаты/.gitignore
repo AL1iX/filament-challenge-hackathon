@@ -1,0 +1,4 @@
+/cuda-unet/**/*.pt
+/temporal-unet/**/*.pt
+/finetune/**/*.pt
+!/finetune/control/best.pt
