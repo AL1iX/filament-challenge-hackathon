@@ -1,0 +1,11 @@
+{
+  "mode": "overlay",
+  "frames": [
+    3,
+    5
+  ],
+  "views": 1,
+  "radius": 1,
+  "threshold": 0.6,
+  "calibration_f1": 0.7901591895803184
+}

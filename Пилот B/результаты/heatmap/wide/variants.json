@@ -1,0 +1,11 @@
+{
+  "7": {
+    "frames": [
+      7
+    ],
+    "views": 1,
+    "radius": 2,
+    "threshold": 0.55,
+    "calibration_f1": 0.7278150633855331
+  }
+}

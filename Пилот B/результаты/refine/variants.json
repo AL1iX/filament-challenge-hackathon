@@ -1,0 +1,34 @@
+{
+  "score": {
+    "method": "score",
+    "weight": 0.45,
+    "move": 0,
+    "split": false,
+    "threshold": 0.475,
+    "calibration_f1": 0.7828571428571428
+  },
+  "offset": {
+    "method": "offset",
+    "weight": 0.45,
+    "move": 0.5,
+    "split": false,
+    "threshold": 0.475,
+    "calibration_f1": 0.7857142857142857
+  },
+  "count": {
+    "method": "count",
+    "weight": 0.45,
+    "move": 0,
+    "split": true,
+    "threshold": 0.475,
+    "calibration_f1": 0.7795163584637269
+  },
+  "joint": {
+    "method": "joint",
+    "weight": 0.45,
+    "move": 0.5,
+    "split": true,
+    "threshold": 0.475,
+    "calibration_f1": 0.7823613086770982
+  }
+}

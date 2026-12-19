@@ -1,0 +1,12 @@
+{
+  "archive_sha256": "e7d79a86c0f48c3595003358f9d056f40b4d278d4761b72b2a1480ffc73c2ab5",
+  "bytes": 5989137,
+  "device": "cuda",
+  "records": [
+    "S0055",
+    "real"
+  ],
+  "points": 154,
+  "max_score_error": 0.0,
+  "seconds": 24.22
+}

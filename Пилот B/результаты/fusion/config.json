@@ -1,0 +1,14 @@
+{
+  "fusion": {
+    "threshold": 0.53,
+    "views": 4
+  },
+  "b-only": {
+    "threshold": 0.52,
+    "views": 4
+  },
+  "fusion-blend": {
+    "threshold": 0.47000000000000003,
+    "adaptive": 0.75
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "pairs": {
+    "cut": 0.85,
+    "mode": "replace"
+  },
+  "rescore": {
+    "weight": 0.2,
+    "bias": 0.0,
+    "move": 0.35
+  },
+  "joint": {
+    "weight": 0.2,
+    "bias": 0.0,
+    "move": 0.35,
+    "cut": 0.85,
+    "mode": "append"
+  },
+  "sensitive": {
+    "cut": 0.35,
+    "mode": "append"
+  }
+}

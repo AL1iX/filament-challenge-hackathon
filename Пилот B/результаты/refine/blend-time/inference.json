@@ -1,0 +1,17 @@
+{
+  "models": [
+    {
+      "file": "mixed.pt",
+      "views": 4,
+      "weight": 0.25,
+      "threshold": 0.425
+    },
+    {
+      "file": "frames-3.pt",
+      "views": 4,
+      "weight": 0.75,
+      "threshold": 0.45
+    }
+  ],
+  "strength": 0.15
+}

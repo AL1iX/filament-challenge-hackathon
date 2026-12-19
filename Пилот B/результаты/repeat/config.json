@@ -1,0 +1,26 @@
+{
+  "repeat": {
+    "strength": 0.0,
+    "threshold": 0.47,
+    "base": 0.0,
+    "median": false
+  },
+  "repeat-time": {
+    "strength": 0.1,
+    "threshold": 0.47,
+    "base": 0.0,
+    "median": false
+  },
+  "repeat-vote": {
+    "strength": 0.0,
+    "threshold": 0.48,
+    "base": 0.0,
+    "median": true
+  },
+  "repeat-blend": {
+    "strength": 0.0,
+    "threshold": 0.455,
+    "base": 0.75,
+    "median": false
+  }
+}

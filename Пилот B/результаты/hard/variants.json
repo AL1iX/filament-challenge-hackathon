@@ -1,0 +1,105 @@
+{
+  "control-5": {
+    "mode": "control",
+    "frames": [
+      5
+    ],
+    "views": 1,
+    "radius": 1,
+    "threshold": 0.65,
+    "calibration_f1": 0.766531713900135
+  },
+  "hard-5": {
+    "mode": "hard",
+    "frames": [
+      5
+    ],
+    "views": 4,
+    "radius": 1,
+    "threshold": 0.6,
+    "calibration_f1": 0.7665706051873199
+  },
+  "hard-3": {
+    "mode": "hard",
+    "frames": [
+      3
+    ],
+    "views": 4,
+    "radius": 1,
+    "threshold": 0.6,
+    "calibration_f1": 0.7739251040221914
+  },
+  "hard-3+5": {
+    "mode": "hard",
+    "frames": [
+      3,
+      5
+    ],
+    "views": 4,
+    "radius": 1,
+    "threshold": 0.6,
+    "calibration_f1": 0.7818696883852692
+  },
+  "adaptive-5": {
+    "mode": "adaptive",
+    "frames": [
+      5
+    ],
+    "views": 1,
+    "radius": 1,
+    "threshold": 0.65,
+    "calibration_f1": 0.7621776504297995
+  },
+  "adaptive-3": {
+    "mode": "adaptive",
+    "frames": [
+      3
+    ],
+    "views": 4,
+    "radius": 1,
+    "threshold": 0.45,
+    "calibration_f1": 0.7748251748251749
+  },
+  "adaptive-3+5": {
+    "mode": "adaptive",
+    "frames": [
+      3,
+      5
+    ],
+    "views": 4,
+    "radius": 1,
+    "threshold": 0.55,
+    "calibration_f1": 0.7809798270893372
+  },
+  "overlay-5": {
+    "mode": "overlay",
+    "frames": [
+      5
+    ],
+    "views": 4,
+    "radius": 1,
+    "threshold": 0.55,
+    "calibration_f1": 0.7786885245901639
+  },
+  "overlay-3": {
+    "mode": "overlay",
+    "frames": [
+      3
+    ],
+    "views": 4,
+    "radius": 1,
+    "threshold": 0.55,
+    "calibration_f1": 0.7894736842105263
+  },
+  "overlay-3+5": {
+    "mode": "overlay",
+    "frames": [
+      3,
+      5
+    ],
+    "views": 1,
+    "radius": 1,
+    "threshold": 0.6,
+    "calibration_f1": 0.7901591895803184
+  }
+}

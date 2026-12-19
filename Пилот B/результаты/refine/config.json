@@ -1,0 +1,8 @@
+{
+  "method": "offset",
+  "weight": 0.45,
+  "move": 0.5,
+  "split": false,
+  "threshold": 0.475,
+  "calibration_f1": 0.7857142857142857
+}

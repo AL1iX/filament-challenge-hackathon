@@ -1,0 +1,7 @@
+method,gained,lost,close_gained,close_lost,duplicates,splits,occupied,suppressed,acute_tp,close_tp
+repeat-blend,0,0,0,0,0,0,0,0,34,35
+adaptive-3,10,22,3,2,0,0,0,0,35,36
+pairs,0,0,0,0,0,0,0,0,34,35
+rescore,5,28,2,4,0,0,0,0,29,33
+joint,5,28,2,4,0,0,0,0,29,33
+sensitive,5,0,5,0,9,22,5,2,35,40

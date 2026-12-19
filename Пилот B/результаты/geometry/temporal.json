@@ -1,0 +1,11 @@
+{
+  "width": 2,
+  "strength": 2,
+  "variant": "contrast",
+  "gap": 6,
+  "threshold": 0.45,
+  "tp": 2154,
+  "fp": 640,
+  "fn": 1094,
+  "f1": 0.7130089374379345
+}

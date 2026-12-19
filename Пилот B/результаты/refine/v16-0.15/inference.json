@@ -1,0 +1,11 @@
+{
+  "models": [
+    {
+      "file": "frames-3.pt",
+      "views": 16,
+      "weight": 1.0,
+      "threshold": 0.45
+    }
+  ],
+  "strength": 0.15
+}

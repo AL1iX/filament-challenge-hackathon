@@ -1,0 +1,11 @@
+{
+  "frames": [
+    3,
+    5,
+    7,
+    9
+  ],
+  "views": 4,
+  "radius": 1,
+  "threshold": 0.6
+}

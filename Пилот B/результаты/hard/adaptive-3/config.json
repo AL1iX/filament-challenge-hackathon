@@ -1,0 +1,10 @@
+{
+  "mode": "adaptive",
+  "frames": [
+    3
+  ],
+  "views": 4,
+  "radius": 1,
+  "threshold": 0.45,
+  "calibration_f1": 0.7748251748251749
+}

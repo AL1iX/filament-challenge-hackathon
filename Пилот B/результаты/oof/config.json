@@ -1,0 +1,20 @@
+{
+  "oof": {
+    "views": 8,
+    "strength": 0.0,
+    "threshold": 0.5,
+    "base": 0.0
+  },
+  "oof-time": {
+    "views": 8,
+    "strength": 0.2,
+    "threshold": 0.5,
+    "base": 0.0
+  },
+  "oof-blend": {
+    "views": 8,
+    "strength": 0.1,
+    "threshold": 0.475,
+    "base": 0.5
+  }
+}

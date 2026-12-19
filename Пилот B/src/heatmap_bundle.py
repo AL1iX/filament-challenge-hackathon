@@ -22,7 +22,7 @@ def bundle(folder,data,kind):
         cfg=dict(frames=[3,5,7,9],views=4,radius=1,threshold=.60)
     (dest/"config.json").write_text(json.dumps(cfg,indent=2)+"\n")
     for n in cfg["frames"]:
-        source={7:folder/"wide",9:folder/"aux"}.get(n,folder)
+        source={7:folder/"wide",9:folder/"auxiliary"}.get(n,folder)
         shutil.copyfile(source/f"frames-{n}.pt",dest/f"frames-{n}.pt")
     with SPLIT.open() as f:
         names=[r["id"] for r in csv.DictReader(f) if r["split"]=="validation"]
