@@ -1,0 +1,13 @@
+split,radius_px,pairs,same_track_pair,other
+development,0.1,5,0,5
+development,0.5,19,5,14
+development,1,46,16,30
+development,2,102,28,74
+development,3,170,57,113
+development,5,282,106,176
+validation,0.1,0,0,0
+validation,0.5,2,2,0
+validation,1,5,5,0
+validation,2,14,14,0
+validation,3,26,23,3
+validation,5,54,40,14
