@@ -1,0 +1,15 @@
+{
+  "empty_frames": 100,
+  "empty_fp": 57,
+  "empty_with_fp": 38,
+  "miss_mask_covered": 376,
+  "no_node_5": 251,
+  "matched": 256,
+  "empty_frame": 57,
+  "prediction_3_5": 74,
+  "truth_3_5": 66,
+  "far_gt5": 467,
+  "node_but_no_prediction": 43,
+  "competition": 8,
+  "duplicate": 1
+}
