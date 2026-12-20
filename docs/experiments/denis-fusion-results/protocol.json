@@ -1,0 +1,40 @@
+{
+  "static": "cab43f80f81e98c8a1b4a7df213105934687f6b5",
+  "development": [
+    "S0001",
+    "S0018",
+    "S0053",
+    "S0067"
+  ],
+  "validation": [
+    "S0005",
+    "S0009",
+    "S0021",
+    "S0025",
+    "S0039",
+    "S0047",
+    "S0055",
+    "S0060",
+    "S0065"
+  ],
+  "criterion": "development micro F1@3",
+  "candidates": [
+    "gap_denis",
+    "gap_mask",
+    "one_side",
+    "filtered_gap",
+    "weak_filter"
+  ],
+  "chosen": "filtered_gap",
+  "development_scores": {
+    "static": 0.7692307692307693,
+    "denis": 0.42529989094874593,
+    "union": 0.5327102803738317,
+    "gap": 0.7694483734087695,
+    "gap_mask": 0.7698863636363636,
+    "gap_denis": 0.7698863636363636,
+    "one_side": 0.729693741677763,
+    "weak_filter": 0.7723342939481268,
+    "filtered_gap": 0.7729885057471264
+  }
+}
