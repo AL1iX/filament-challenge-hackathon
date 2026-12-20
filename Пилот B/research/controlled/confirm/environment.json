@@ -1,0 +1,14 @@
+{
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "weights": {
+    "fold-0.pt": "a44ec78ca363796b30d02b581862102a885e257cf99ec68e87939c844cc02f65",
+    "fold-5.pt": "e9005054d3216f97237fe593ba309469f6c0bad4b09a404f94812c677fa74e46",
+    "fold-10.pt": "a33ac27d6daae1c87befa0152c0cf7166405d6808cb775ec76bed57f75678114"
+  },
+  "protocol": "ee0abe85d46c7817a4527fe3805bc743c2fdfaf793fa617a1edb5fff9decd88e",
+  "seed": 17172026,
+  "count": 207
+}

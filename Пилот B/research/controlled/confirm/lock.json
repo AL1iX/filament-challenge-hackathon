@@ -1,0 +1,29 @@
+{
+  "environment": {
+    "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "weights": {
+      "fold-0.pt": "a44ec78ca363796b30d02b581862102a885e257cf99ec68e87939c844cc02f65",
+      "fold-5.pt": "e9005054d3216f97237fe593ba309469f6c0bad4b09a404f94812c677fa74e46",
+      "fold-10.pt": "a33ac27d6daae1c87befa0152c0cf7166405d6808cb775ec76bed57f75678114"
+    },
+    "protocol": "ee0abe85d46c7817a4527fe3805bc743c2fdfaf793fa617a1edb5fff9decd88e",
+    "seed": 17172026,
+    "count": 207
+  },
+  "files": {
+    "pilot.py": "517aa2be461830e25f85744fd5b36666c67205e19b607f6b19f806b8c870f2cc",
+    "analysis17.py": "be0d14a1515520e050097ec394f5fa1e02a66706abbf823b969bbe1c7b25e48c",
+    "detector.py": "eb23ea63cc9141b0c6aab16153c6b54fe34029c36ed02bc15d14557dcd170e4e",
+    "verify.py": "8f22b7dd19ebd9f8bbce328f2deefdbdd827b772f606838ebdc89240c77de3f0",
+    "PROTOCOL.md": "ee0abe85d46c7817a4527fe3805bc743c2fdfaf793fa617a1edb5fff9decd88e",
+    "confirm/PLAN.md": "e0cfb4ff29d6229477e5a0e049e29b5b62d7026014a6c29243624100dda7a960",
+    "../../src/heatmap.py": "f5e546c07fac698698eb05526d1b8e728cd966e2dbf971ab0421b607752a7707",
+    "../../src/detect_heatmap.py": "2210e65f390e61c43abf2fbb609ea5842cc881ab6a2b3a1e6dea4aa61c506b14",
+    "../../src/ground_truth.py": "ca5d6049f4fdf857848cca525cd587db017cc49e1109489f427cbba918671a4b",
+    "../../src/metrics.py": "dda74ac4657c5e2e5f41a6d3fcaa9be4650868b4d6c41d9d831522cb06a8ab6f",
+    "../kinematics/measure.py": "76b70a48904e070fdc67db82ce62aa141dda2104ae71d029c9e408b5e63f6d55"
+  }
+}

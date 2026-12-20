@@ -1,0 +1,17 @@
+source,case,still_tp,still_fp,still_positive,motion_tp,motion_fp,motion_positive
+normal,mm,320,1,321,1020,1,1021
+normal,pp,319,1,320,1030,1,1031
+normal,mp,100,0,100,1063,1,1063
+normal,pm,101,0,101,1062,0,1062
+raster,mm,269,0,269,969,4,973
+raster,pp,264,1,265,974,1,975
+raster,mp,101,0,101,1024,0,1024
+raster,pm,98,0,98,1029,0,1029
+close,mm,0,251,251,0,496,496
+close,pp,0,235,235,0,456,456
+close,mp,0,159,159,0,539,539
+close,pm,0,182,182,0,549,549
+far,mm,0,6,6,0,4,4
+far,pp,0,10,10,0,10,10
+far,mp,0,5,5,0,0,0
+far,pm,0,6,6,0,4,4

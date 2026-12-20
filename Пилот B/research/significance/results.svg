@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="445" viewBox="0 0 1000 445"><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#192d43">
+<text x="34" y="35" text-anchor="start" font-size="23" fill="#192d43">Симметричное поперечное движение на новом генераторе</text>
+<text x="60" y="70" text-anchor="start" font-size="16" fill="#2360a4">FWHM 3 px</text>
+<text x="195" y="70" text-anchor="start" font-size="16" fill="#008476">FWHM 5 px</text>
+<text x="330" y="70" text-anchor="start" font-size="16" fill="#b64622">FWHM 7 px</text>
+<text x="62" y="112" text-anchor="start" font-size="19" fill="#192d43">Средний максимум в радиусе 3 px</text>
+<path d="M62 350h405" stroke="#d8e1eb"/>
+<text x="52" y="355" text-anchor="end" font-size="14" fill="#192d43">0.0</text>
+<text x="62" y="372" text-anchor="middle" font-size="14" fill="#192d43">0</text>
+<path d="M62 306h405" stroke="#d8e1eb"/>
+<text x="52" y="311" text-anchor="end" font-size="14" fill="#192d43">0.2</text>
+<text x="143" y="372" text-anchor="middle" font-size="14" fill="#192d43">2</text>
+<path d="M62 262h405" stroke="#d8e1eb"/>
+<text x="52" y="267" text-anchor="end" font-size="14" fill="#192d43">0.4</text>
+<text x="224" y="372" text-anchor="middle" font-size="14" fill="#192d43">4</text>
+<path d="M62 218h405" stroke="#d8e1eb"/>
+<text x="52" y="223" text-anchor="end" font-size="14" fill="#192d43">0.6</text>
+<text x="305" y="372" text-anchor="middle" font-size="14" fill="#192d43">6</text>
+<path d="M62 174h405" stroke="#d8e1eb"/>
+<text x="52" y="179" text-anchor="end" font-size="14" fill="#192d43">0.8</text>
+<text x="386" y="372" text-anchor="middle" font-size="14" fill="#192d43">8</text>
+<path d="M62 130h405" stroke="#d8e1eb"/>
+<text x="52" y="135" text-anchor="end" font-size="14" fill="#192d43">1.0</text>
+<text x="467" y="372" text-anchor="middle" font-size="14" fill="#192d43">10</text>
+<polyline points="62.0,158.6 82.2,155.2 102.5,150.7 122.8,153.4 143.0,168.3 163.2,205.2 183.5,253.0 203.8,278.7 224.0,286.8 244.2,285.2 264.5,277.9 284.8,266.8 305.0,257.7 325.2,252.2 345.5,247.7 365.8,244.2 386.0,241.5 406.2,238.9 426.5,235.2 446.8,231.3 467.0,227.6" fill="none" stroke="#2360a4" stroke-width="3"/>
+<circle cx="224.0" cy="286.8269437725222" r="5" fill="#2360a4"/>
+<polyline points="62.0,151.1 82.2,152.2 102.5,156.5 122.8,166.5 143.0,186.5 163.2,216.9 183.5,249.5 203.8,273.6 224.0,286.2 244.2,289.7 264.5,288.1 284.8,282.9 305.0,274.6 325.2,263.9 345.5,254.2 365.8,247.4 386.0,243.2 406.2,241.4 426.5,240.7 446.8,240.3 467.0,239.1" fill="none" stroke="#008476" stroke-width="3"/>
+<circle cx="244.25" cy="289.7359941815407" r="5" fill="#008476"/>
+<polyline points="62.0,183.8 82.2,186.8 102.5,196.0 122.8,211.7 143.0,233.2 163.2,255.3 183.5,272.3 203.8,284.4 224.0,295.1 244.2,302.9 264.5,305.9 284.8,305.3 305.0,302.8 325.2,299.9 345.5,296.7 365.8,293.2 386.0,290.1 406.2,287.4 426.5,286.6 446.8,286.4 467.0,287.8" fill="none" stroke="#b64622" stroke-width="3"/>
+<circle cx="264.5" cy="305.9345270751852" r="5" fill="#b64622"/>
+<text x="552" y="112" text-anchor="start" font-size="19" fill="#192d43">Микро-F1, %</text>
+<path d="M552 350h405" stroke="#d8e1eb"/>
+<text x="542" y="355" text-anchor="end" font-size="14" fill="#192d43">0</text>
+<text x="552" y="372" text-anchor="middle" font-size="14" fill="#192d43">0</text>
+<path d="M552 306h405" stroke="#d8e1eb"/>
+<text x="542" y="311" text-anchor="end" font-size="14" fill="#192d43">20</text>
+<text x="633" y="372" text-anchor="middle" font-size="14" fill="#192d43">2</text>
+<path d="M552 262h405" stroke="#d8e1eb"/>
+<text x="542" y="267" text-anchor="end" font-size="14" fill="#192d43">40</text>
+<text x="714" y="372" text-anchor="middle" font-size="14" fill="#192d43">4</text>
+<path d="M552 218h405" stroke="#d8e1eb"/>
+<text x="542" y="223" text-anchor="end" font-size="14" fill="#192d43">60</text>
+<text x="795" y="372" text-anchor="middle" font-size="14" fill="#192d43">6</text>
+<path d="M552 174h405" stroke="#d8e1eb"/>
+<text x="542" y="179" text-anchor="end" font-size="14" fill="#192d43">80</text>
+<text x="876" y="372" text-anchor="middle" font-size="14" fill="#192d43">8</text>
+<path d="M552 130h405" stroke="#d8e1eb"/>
+<text x="542" y="135" text-anchor="end" font-size="14" fill="#192d43">100</text>
+<text x="957" y="372" text-anchor="middle" font-size="14" fill="#192d43">10</text>
+<polyline points="552.0,135.4 572.2,132.7 592.5,130.8 612.8,131.2 633.0,139.9 653.2,187.5 673.5,258.5 693.8,288.3 714.0,314.1 734.2,332.8 754.5,337.3 774.8,319.0 795.0,278.9 815.2,245.3 835.5,231.6 855.8,226.0 876.0,225.5 896.2,225.7 916.5,223.3 936.8,217.9 957.0,212.6" fill="none" stroke="#2360a4" stroke-width="3"/>
+<circle cx="754.5" cy="337.33812949640287" r="5" fill="#2360a4"/>
+<polyline points="552.0,130.0 572.2,130.4 592.5,132.6 612.8,135.8 633.0,162.9 653.2,212.4 673.5,277.7 693.8,321.1 714.0,330.5 734.2,337.4 754.5,341.2 774.8,342.0 795.0,335.0 815.2,306.7 835.5,257.5 855.8,227.4 876.0,218.1 896.2,211.7 916.5,214.7 936.8,215.7 957.0,219.0" fill="none" stroke="#008476" stroke-width="3"/>
+<circle cx="774.75" cy="342.0" r="5" fill="#008476"/>
+<polyline points="552.0,157.4 572.2,162.3 592.5,182.5 612.8,216.9 633.0,269.7 653.2,326.4 673.5,343.6 693.8,348.4 714.0,348.4 734.2,348.4 754.5,348.4 774.8,349.2 795.0,348.4 815.2,348.4 835.5,348.4 855.8,348.4 876.0,350.0 896.2,346.0 916.5,339.7 936.8,325.4 957.0,315.5" fill="none" stroke="#b64622" stroke-width="3"/>
+<circle cx="876.0" cy="350.0" r="5" fill="#b64622"/>
+<text x="500" y="401" text-anchor="middle" font-size="16" fill="#192d43">Смещение каждой нити от центра до соседа, px</text>
+<text x="500" y="429" text-anchor="middle" font-size="14" fill="#192d43">Точки отмечают минимумы на сетке. Три разбиения базы, 180 пересечений и 60 отрицательных сцен.</text>
+</g></svg>

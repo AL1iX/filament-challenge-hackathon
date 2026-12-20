@@ -1,0 +1,59 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Трек B · Временной шаг</title>
+<style>
+*{box-sizing:border-box}body{max-width:980px;margin:2rem auto;background:#f6f7f5;color:#142e38;padding:0 20px;font:17px/1.45 system-ui,sans-serif}
+article{background:white;border:1px solid #d5dfdf;border-radius:14px;padding:1.3rem;margin:16px 0}
+h1,h2,p{margin:0 0 .6em}h1{font-size:clamp(26px,4vw,39px);line-height:1.12}h2{font-size:20px}
+small{color:#425762}button{background:white;color:#1b3d4b;border:1px solid #90a6af;border-radius:8px;font:inherit;padding:.25em .8em;cursor:pointer;margin:.2em}
+button[aria-pressed=true]{background:#113848;color:white}
+.row{display:grid;grid-template-columns:6.5em 1fr 4.7em;gap:.45em;align-items:center;font-size:.95em}
+b{font-variant-numeric:tabular-nums}svg{width:100%;height:auto}text{font-family:system-ui,sans-serif;fill:#37525d;font-size:16px}
+.track{background:#e8eef0;height:.8em;border-radius:8px;overflow:hidden}.track i{display:block;height:100%;background:#116761}
+#message{font-size:1.13em;font-weight:650}summary{cursor:pointer}
+@media print{body{margin:0}article{break-inside:avoid}}@media(max-width:540px){article{padding:.75rem}body{font-size:15px;padding:0 10px}}
+</style>
+<small>FILAMENT CHALLENGE 2026　/　ТРЕК B　/　DEVELOPMENT</small>
+<h1>Как далеко можно брать соседние кадры?</h1>
+<p>45 синтетических роликов · 990 центральных кадров · 2 387 точек. Меняем только два боковых кадра трёхкадрового детектора repeat OOF.</p>
+<article><label>Порог отбора </label><span id="controls"></span>
+<p id="message" aria-live="polite"></p>
+<svg id="plot" viewBox="0 0 640 290" role="img" aria-label="Микро-F1 в процентах для шага 1, 2 и 4"></svg>
+<div><b style="color:#a33617">● Быстрый режим</b>　<b style="color:#116761">■ Медленный режим</b></div>
+<p id="contrast"></p><small id="foot"></small></article>
+<article><h2>Когда пара нитей полностью исчезает из детекций</h2>
+<p>Доля встреч без единого верного совпадения. Меньше — лучше. Масштаб полос от 0 до 100%.</p><div id="lost"></div></article>
+<article><h2>Где полезно сравнение формы?</h2>
+<p>Ошибки связи между кадрами на 9 валидационных роликах при известных осях. Участники пересечения дают 31 ошибку из 882 при сопоставлении центров и 5 из 882 с учётом формы.</p>
+<div id="bars"></div><small>Показаны ошибки на всех 9 358 связях. Три средних варианта уточняют одинаковые 895 строк матриц. Шкала от 0 до 100 ошибок. Этот опыт не зависит от порога на верхнем графике.</small></article>
+<details open><summary>Как читать результат</summary>Угол, шум, режим камеры и длительность встреч связаны с составом выборки. Скорость не рандомизирована. Интервалы получены повторной выборкой роликов внутри двух групп. Это поисковый анализ, без пересмотра test. Встреча — непрерывная серия пересечений одной пары ID внутри рассматриваемого окна. См. README.md рядом с этим файлом.</details>
+<script>
+const data={"0.47": {"slow": {"1": [76.26321974148061, 47, 373, 455], "0": [71.19892833221701, 94, 373, 272], "2": [76.45331767469172, 47, 373, 453], "4": [73.86532186294868, 59, 373, 475], "-1": [76.54320987654322, 48, 373, 449]}, "fast": {"1": [74.4452397995705, 75, 347, 141], "0": [68.46703733121525, 107, 347, 92], "2": [70.33457249070632, 104, 347, 136], "4": [63.77269139700079, 122, 347, 127], "-1": [74.16370106761566, 76, 347, 148]}}, "0.37": {"slow": {"1": [46.35989010989011, 38, 373, 2823], "0": [42.53494874184529, 79, 373, 2573], "2": [47.219343696027636, 33, 373, 2772], "4": [47.096317280453256, 42, 373, 2667], "-1": [46.51162790697674, 39, 373, 2804]}, "fast": {"1": [23.60034453057709, 62, 347, 3360], "0": [25.570525158097333, 93, 347, 2436], "2": [22.596585804132975, 87, 347, 3213], "4": [20.372093023255815, 105, 347, 3126], "-1": [23.73247033441208, 60, 347, 3349]}}, "0.57": {"slow": {"1": [76.54013690105788, 64, 373, 333], "0": [69.74104292302235, 110, 373, 185], "2": [76.41154328732748, 61, 373, 319], "4": [73.32474226804123, 83, 373, 315], "-1": [76.30597014925372, 66, 373, 338]}, "fast": {"1": [72.59036144578313, 97, 347, 110], "0": [66.33333333333333, 126, 347, 66], "2": [68.04123711340206, 125, 347, 96], "4": [59.47826086956522, 155, 347, 72], "-1": [72.82282282282283, 95, 347, 111]}}},stats={"0.47": [8.274650524037774, 4.4349389585917685, 11.824856424057044], "0.37": [3.9646786778844216, -0.9570019433115531, 12.110428781656694], "0.57": [9.896705943201269, 4.253672591013115, 15.198060592650389]},el=id=>document.getElementById(id);
+const fmt=x=>x.toFixed(2).replace('.',',');
+const row=(s,w,n,c)=>'<div class="row"><span>'+s+'</span><span class="track"><i style="width:'+w+'%;background:'+c+'"></i></span><b>'+n+'</b></div>';
+const red='#a33617',green='#116761';
+function draw(th){
+document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===th)));
+const d=data[th],a=d.fast,b=d.slow,[delta,lo,hi]=stats[th];
+const loss=v=>fmt(v[1][0]-v[4][0]);
+el('message').textContent='Потеря микро-F1 при переходе от ±1 к ±4 кадрам. Быстрый режим '+loss(a)+' п.п., медленный '+loss(b)+' п.п.';
+const y=v=>248-v*2.35,x=k=>90+(k-1)*155,txt=(u,v,t)=>'<text x="'+u+'" y="'+v+'" text-anchor="middle">'+t+'</text>';
+let svg=txt(80,21,'Микро-F1, %'),bars='';
+for(let v=0;v<=80;v+=20)svg+=txt(31,y(v)+5,v)+'<path d="M56 '+y(v)+'H610" stroke="#d4dedf"/>';
+for(const k of [1,2,4]) svg+=txt(x(k),278,'±'+k);
+for(const [v,c,title,dy] of [[a,red,'Быстрый · 11 записей',23],[b,green,'Медленный · 34 записи',-13]]){
+bars+='<b>'+title+'</b>';
+svg+='<polyline stroke="'+c+'" stroke-width="3" fill="none" points="'+[1,2,4].map(k=>x(k)+','+y(v[k][0])).join(' ')+'"/>';
+for(const k of [1,2,4]){
+let [f,n,m]=v[k],xx=x(k),yy=y(f);
+svg+=(v===a?'<circle cx="'+xx+'" cy="'+yy+'" r="5" fill="'+c+'"/>':'<rect x="'+(xx-5)+'" y="'+(yy-5)+'" width="10" height="10" fill="'+c+'"/>')+txt(xx,yy+dy,fmt(f));
+bars+=row('±'+k+'　'+n+'/'+m,n/m*100,fmt(100*n/m)+'%',c);
+}}
+el('plot').innerHTML=svg;el('lost').innerHTML=bars;
+el('contrast').textContent='Разность потерь '+fmt(delta)+' п.п. Центральные 95% бутстрэпа от '+fmt(lo)+' до '+fmt(hi)+' п.п.';
+el('foot').textContent=th==='0.37'?'Порог 0,37 даёт 6 183 ложные точки при шаге 1. Интервал включает ноль. Отрицательная потеря означает рост F1.':th==='0.47'?'Исходный порог этапа 8. Сравнение на одинаковых центральных кадрах, допуск 3 пикселя.':'Дополнительный порог для проверки чувствительности.';
+}
+for(const th of ['0.37','0.47','0.57']){let b=document.createElement('button');b.value=th;b.textContent=th.replace('.',',');b.onclick=()=>draw(th);el('controls').append(b)}
+el('bars').innerHTML=[['Центры',91],['Детектор',67],['Близость',57],['Обмен',53],['Вся форма',49]].map(([s,v])=>row(s,v,v,green)).join('');
+draw('0.47');
+</script></html>

@@ -1,0 +1,9 @@
+h,group,count,strict,broad,large,records,other_delta,large_delta,difference_ci
+1,complete,1435,0,0,0,0,5.366,nan,
+1,interior,772,0,0,0,0,4.793,nan,
+2,complete,1341,0,0,10,3,4.358,-20.0,"[-30.584, -4.964]"
+2,interior,444,0,0,0,0,4.73,nan,
+4,complete,1164,0,1,53,11,1.62,-26.415,"[-35.423, -16.998]"
+4,interior,180,0,0,0,0,3.333,nan,
+8,complete,864,0,0,135,21,-7.956,-14.074,"[-13.93, 1.842]"
+8,interior,52,0,0,0,0,1.923,nan,

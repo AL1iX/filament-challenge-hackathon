@@ -1,0 +1,9 @@
+fold,group,total,valid,one,both,broad,unsigned
+-1,complete,3022,2845,2,0,0,0
+-1,interior,3022,1503,0,0,0,0
+0,complete,1779,1667,1,0,0,0
+0,interior,1779,931,0,0,0,0
+1,complete,1993,1889,2,0,0,0
+1,interior,1993,1019,0,0,0,0
+2,complete,1067,1000,1,0,0,0
+2,interior,1067,551,0,0,0,0

@@ -1,0 +1,9 @@
+split,method,condition,long,eligible,total,lost,expected,low,high,ge,draws
+development,repeat,record+t,615,1659,2971,55,19.313,13.0,26.0,0,5000
+development,repeat,record+t+angle+close+multi,615,678,2971,55,36.989,31.0,43.0,0,5000
+validation,static,record+t,104,333,522,11,3.947,1.0,7.0,1,5000
+validation,static,record+t+angle+close+multi,104,117,522,11,6.937,5.0,9.0,14,5000
+validation,one,record+t,104,377,522,13,8.307,5.0,12.0,115,5000
+validation,one,record+t+angle+close+multi,104,133,522,13,9.926,7.0,13.0,234,5000
+validation,three,record+t,104,346,522,11,4.357,2.0,8.0,0,5000
+validation,three,record+t+angle+close+multi,104,118,522,11,6.926,4.0,10.0,26,5000
