@@ -1,0 +1,14 @@
+split,record,crossings,eligible,short_arm,other_excluded,with_previous,bend_correct_crossings,bend_wrong_crossings,bend_correct_pairs,bend_wrong_pairs,temporal_correct_crossings,temporal_wrong_crossings,temporal_correct_pairs,temporal_wrong_pairs,fixed,regressed
+development,S0001,5,2,3,0,2,2,0,4,0,2,0,4,0,0,0
+development,S0018,8,0,8,0,0,0,0,0,0,0,0,0,0,0,0
+development,S0053,76,19,57,0,19,16,3,32,6,16,3,32,6,0,0
+development,S0067,257,101,156,0,95,76,25,152,50,81,20,162,40,7,2
+validation,S0005,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+validation,S0009,6,0,6,0,0,0,0,0,0,0,0,0,0,0,0
+validation,S0021,17,5,12,0,5,5,0,10,0,5,0,10,0,0,0
+validation,S0025,54,24,30,0,22,22,2,44,4,20,4,40,8,0,2
+validation,S0039,47,6,41,0,6,6,0,12,0,6,0,12,0,0,0
+validation,S0047,22,4,18,0,4,2,2,4,4,2,2,4,4,0,0
+validation,S0055,185,87,98,0,84,35,52,70,104,39,48,78,96,4,0
+validation,S0060,104,33,71,0,32,31,2,62,4,31,2,62,4,0,0
+validation,S0065,195,64,131,0,62,43,21,86,42,44,20,88,40,1,0

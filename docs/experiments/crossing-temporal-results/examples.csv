@@ -1,0 +1,4 @@
+case,record,frame,y,x,dy_prev,dx_prev,dy_next,dx_next,matched_prev,matched_next,file
+false-removed,S0005,4,70.0,238.0,-1.0,1.0,-1.0,-1.0,False,False,false-removed-S0005-frame-04.png
+true-lost,S0005,17,412.0,178.0,-1.0,-1.0,2.0,0.0,False,False,true-lost-S0005-frame-17.png
+true-motion-only,S0025,19,303.0,369.0,0.0,-1.0,0.0,1.0,True,False,true-motion-only-S0025-frame-19.png

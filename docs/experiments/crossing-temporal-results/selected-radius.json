@@ -1,0 +1,8 @@
+{
+  "criterion": "best development F1 for Egor grouping plus motion at 3 px, smaller radius on ties",
+  "development_f1": {
+    "2.5": 0.4214046822742475,
+    "4.0": 0.4148471615720524
+  },
+  "selected_radius_px": 2.5
+}

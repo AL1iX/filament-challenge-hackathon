@@ -1,0 +1,8 @@
+{
+  "criterion": "highest development F1 on Egor at 3 px, smaller setting on ties",
+  "development_f1": {
+    "7": 0.3794089609151573,
+    "9": 0.37832699619771865
+  },
+  "selected_radius_px": 7
+}

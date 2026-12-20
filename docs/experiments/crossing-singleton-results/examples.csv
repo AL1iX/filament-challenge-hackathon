@@ -1,0 +1,4 @@
+case,record,frame,y,x,arm_score,file
+false-restored,S0005,4,70.0,238.0,1.327798843383789,false-restored-S0005-frame-04.png
+true-recovered,S0005,17,412.0,178.0,2.06118106842041,true-recovered-S0005-frame-17.png
+true-still-missed,S0009,14,354.0,471.0,1.152308464050293,true-still-missed-S0009-frame-14.png

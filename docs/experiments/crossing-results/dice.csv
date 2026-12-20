@@ -1,0 +1,7 @@
+split,mask,dice
+development,committee,0.928663316737397
+development,egor,0.9464952612402744
+development,reference_mask,1.0
+validation,committee,0.9230756771975294
+validation,egor,0.9431829540133545
+validation,reference_mask,1.0

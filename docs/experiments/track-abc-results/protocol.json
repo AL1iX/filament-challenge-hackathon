@@ -1,0 +1,28 @@
+{
+  "seed": 508103,
+  "repeats": 8,
+  "kinds": [
+    "clear",
+    "faint_arm",
+    "dark_gap",
+    "curved",
+    "close_crossings",
+    "near_touch"
+  ],
+  "scored_frame": 2,
+  "point_tolerance": 3.0,
+  "arm_radii": [
+    4.0,
+    6.0,
+    8.0
+  ],
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "weights_a": "cd62da9246c3f2338adec78950e075dfe92064045d5f4c32026009df18abff80",
+  "static_hashes": {
+    "weights/static.pt": "54fcc377436313a4b50257bb537f37a9b51305ae34626e679ac40d7e9e516331",
+    "configs/static.json": "38f6c6400c538384cc3da6279d23b16e499a4818578278500f3444db8c00b6b9",
+    "src/predict.py": "b7c08d45a101685418e1d2e436da8075451dd300ef13aa631825ce36fbe8193d",
+    "src/heatmap.py": "f5e546c07fac698698eb05526d1b8e728cd966e2dbf971ab0421b607752a7707"
+  }
+}

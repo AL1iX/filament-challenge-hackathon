@@ -1,0 +1,10 @@
+file,fragment,kind,input,x,y,fixed,adaptive,adaptive_radius,neighbor_truth_distance_px,fixed_contains_neighbor,adaptive_contains_neighbor,fixed_arms,adaptive_arms
+truth_mask_b_points-faint_arm-recovered-faint_arm-06.png,faint_arm-06,faint_arm,truth_mask_b_points,46.2297,49.2532,arm_count,correct,7.5,,0,0,3,4
+truth_mask_b_points-curved-recovered-curved-08.png,curved-08,curved,truth_mask_b_points,52.1031,50.2211,arm_count,correct,7.5,,0,0,3,4
+truth_mask_truth_points-curved-recovered-curved-08.png,curved-08,curved,truth_mask_truth_points,52.1031,50.2211,arm_count,correct,7.5,,0,0,3,4
+pred_mask_truth_points-close_crossings-isolated-neighbor-close_crossings-01.png,close_crossings-01,close_crossings,pred_mask_truth_points,48.6675,45.9753,arm_count,arm_count,5.100154358586917,5.600154358586917,1,0,1,2
+truth_mask_truth_points-close_crossings-isolated-neighbor-close_crossings-01.png,close_crossings-01,close_crossings,truth_mask_truth_points,48.6675,45.9753,arm_count,arm_count,5.100154358586917,5.600154358586917,1,0,3,1
+pred_mask_truth_points-close_crossings-no-room-close_crossings-02.png,close_crossings-02,close_crossings,pred_mask_truth_points,50.9445,44.0722,arm_count,arm_count,,4.266552361099063,1,0,2,0
+truth_mask_truth_points-close_crossings-no-room-close_crossings-02.png,close_crossings-02,close_crossings,truth_mask_truth_points,50.9445,44.0722,arm_count,arm_count,,4.266552361099063,1,0,1,0
+truth_mask_truth_points-close_crossings-regressed-close_crossings-05.png,close_crossings-05,close_crossings,truth_mask_truth_points,50.7794,43.6888,correct,arm_count,5.110747651605801,5.610747651605801,1,0,4,1
+pred_mask_truth_points-close_crossings-regressed-close_crossings-07.png,close_crossings-07,close_crossings,pred_mask_truth_points,49.6983,46.2923,correct,arm_count,,3.1533877861753643,1,0,4,0

@@ -1,0 +1,8 @@
+{
+  "criterion": "highest development F1 on Egor masks at 3 px tolerance; smaller radius on ties",
+  "development_f1": {
+    "3": 0.366120218579235,
+    "5": 0.3797709923664122
+  },
+  "selected_radius_px": 5
+}

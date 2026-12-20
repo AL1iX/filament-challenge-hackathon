@@ -1,0 +1,6 @@
+split,method,cutoff,ridge_z,records,mean_dice,frames,axes_with_gaps,axes_missed,short_axes,short_misses,pairs_joined,pairs_with_miss,added_tp,added_fp
+validation,committee,0.65,0,9,0.9230756771975294,270,28,8,2728,8,61,0,0,0
+validation,classical,4.5,0,9,0.7617708184301706,270,128,0,2728,0,115,0,0,0
+validation,threshold,0.55,0,9,0.9222369678931839,270,24,2,2728,2,66,0,16885,19487
+validation,near,0.55,0,9,0.9223511450910022,270,19,5,2728,5,66,0,16841,19024
+validation,ridge,0.6,2.0,9,0.9226260448299962,270,27,3,2728,3,64,0,8400,9753

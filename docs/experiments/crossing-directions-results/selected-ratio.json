@@ -1,0 +1,8 @@
+{
+  "criterion": "highest development F1 on Egor at 3 px, smaller ratio on ties",
+  "development_f1": {
+    "0.65": 0.3797709923664122,
+    "0.85": 0.3797709923664122
+  },
+  "selected_ratio": 0.65
+}

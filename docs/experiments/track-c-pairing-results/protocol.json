@@ -1,0 +1,65 @@
+{
+  "records": {
+    "S0001": "development",
+    "S0018": "development",
+    "S0053": "development",
+    "S0067": "development",
+    "S0005": "validation",
+    "S0009": "validation",
+    "S0021": "validation",
+    "S0025": "validation",
+    "S0039": "validation",
+    "S0047": "validation",
+    "S0055": "validation",
+    "S0060": "validation",
+    "S0065": "validation"
+  },
+  "archive_sha256": {
+    "S0001": "bef55dfac1d681ceccd2f484c438f074dc09a05a71f50f076b9fa16f05e1f845",
+    "S0018": "942e1420cec8833d22afd66ed6b25f857c8bf123a02368e589753ddb86e65f86",
+    "S0053": "30518ade5852a21d7dc16397dd05075608d95d51a92def69ca61e0742ffa0b45",
+    "S0067": "6fb0fbcd28274ae799d65d748ae5bb346bbcbfa94ed38a2f20079ac36c4157aa",
+    "S0005": "b064c50b178cc89100f845dd4a975fa238136919740e279da8ff56af0a4666a3",
+    "S0009": "3af24b7755e257d23bad7b66473c544d2113bc09bfcb544703db7fc32cc98459",
+    "S0021": "46565f523177462c76322d038e0b5aa323c1a2d328e8f612db29662716102e01",
+    "S0025": "e0c7b35b47eda6f008cddfa64d180de070c4e1d908fec17b8e65ef277850b8ae",
+    "S0039": "a7cf2eff46468a6a9252dfb8883c4edfc5aea348ea251e0d9798a01fcff0b995",
+    "S0047": "631b24e732cf48a9b9e93afe501ac894d56804a020a1bfd47197808ed125cdbc",
+    "S0055": "b0ca377c5f322dd899a510359c0ceff9931b937ca1224668d70de9bca8bbc2af",
+    "S0060": "a7e5c84dcab9d487fe88e3bbc9297303f79f09040b001e1b57a304b3fc4e3fdf",
+    "S0065": "547b4d36f2ce73f5d78bca311c616a27b5cba220b792630cad7dfb8a310d73b1"
+  },
+  "reference": "Track B intersections; hidden IDs and four arms from current-frame tracks",
+  "arm_distances_px": [
+    4.0,
+    6.0,
+    8.0
+  ],
+  "incidence_tolerance": 0.001,
+  "geometry_cost": "root mean square of the two turns in radians",
+  "weight_grid": [
+    0.15,
+    0.35,
+    0.7,
+    1.4
+  ],
+  "bridge_sample_parameters": [
+    0.1,
+    0.2,
+    0.30000000000000004,
+    0.4,
+    0.5,
+    0.6,
+    0.7000000000000001,
+    0.8,
+    0.9
+  ],
+  "flank_offsets_px": [
+    -1.75,
+    0.0,
+    1.75
+  ],
+  "bridge_contrast_scale": 3.0,
+  "bridge_contrast_quantile": 0.25,
+  "neighbor": "Only the previous raw frame; first frame or invalid projection uses geometry"
+}
