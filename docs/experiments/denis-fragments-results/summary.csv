@@ -1,0 +1,4 @@
+method,dice,correct,missed_b,arm_count,arm_identity,wrong_pair
+egor,0.7894680102346953,11,23,14,0,0
+threshold50,0.7855799953144648,11,23,14,0,0
+ridge50,0.7864195804403389,11,23,14,0,0

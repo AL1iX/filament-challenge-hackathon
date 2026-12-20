@@ -24,3 +24,11 @@ jobs:
       - name: Check viewer and CPU inference
         shell: pwsh
         run: .\.venv\Scripts\python.exe scripts/smoke_portability.py
+      - name: Verify the Track B package and reproduce the research tables
+        shell: pwsh
+        run: |
+          $python = '.\.venv\Scripts\python.exe'
+          foreach ($check in 'submission/verify.py', 'submission/research/replay.py', 'submission/research/controls.py') {
+            & $python -B $check
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }

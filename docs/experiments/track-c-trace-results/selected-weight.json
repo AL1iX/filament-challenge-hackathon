@@ -1,0 +1,13 @@
+{
+  "criterion": "most correct development crossings; smaller positive weight on ties",
+  "eligible": 218,
+  "minimum_bend_correct": 172,
+  "brightness_correct": 176,
+  "trace_correct_crossings_by_weight": {
+    "0.35": 166,
+    "0.7": 163,
+    "1.4": 151,
+    "2.8": 135
+  },
+  "selected_trace_weight": 0.35
+}

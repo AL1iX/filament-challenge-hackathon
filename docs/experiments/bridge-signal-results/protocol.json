@@ -1,0 +1,26 @@
+{
+  "development_ids": [
+    "S0001",
+    "S0018",
+    "S0053",
+    "S0067"
+  ],
+  "validation_ids": [
+    "S0005",
+    "S0009",
+    "S0021",
+    "S0025",
+    "S0039",
+    "S0047",
+    "S0055",
+    "S0060",
+    "S0065"
+  ],
+  "committee_cutoff": 0.65,
+  "candidate_cutoff": 0.6,
+  "ridge_z": 2.0,
+  "torch": "2.15.0+cpu",
+  "threads": 6,
+  "guard": "minimum background-corrected frame_signal z along the full curve",
+  "minimum_signal_z": 4.5
+}

@@ -1,5 +1,9 @@
 * text=auto
 *.csv text eol=lf
+# Keep the byte representation of files covered by the submission manifest.
+/submission/** -text !eol whitespace=cr-at-eol
+/submission/requirements.txt whitespace=cr-at-eol,-blank-at-eof
+/submission/verify.py whitespace=cr-at-eol,-blank-at-eof
 # Сохраняем исходные байты файлов, проверяемых по SHA-256.
 "Пилот B/static/**" -text
 "Пилот B/static/**/*.pt" binary

@@ -1,0 +1,8 @@
+label,fragment,file,x,y
+arm_count-mask_replacement,clear-01,arm_count-mask_replacement-clear-01.png,51.7789,43.6633
+correct-correct,clear-03,correct-correct-clear-03.png,45.0324,49.0804
+arm_count-both_replacements,faint_arm-01,arm_count-both_replacements-faint_arm-01.png,47.5554,51.705
+missed_b-both_replacements,faint_arm-02,missed_b-both_replacements-faint_arm-02.png,52.6225,47.0445
+missed_b-arm_extraction,faint_arm-03,missed_b-arm_extraction-faint_arm-03.png,44.2989,48.6083
+missed_b-point_replacement,curved-06,missed_b-point_replacement-curved-06.png,47.0945,48.8747
+arm_count-arm_extraction,close_crossings-01,arm_count-arm_extraction-close_crossings-01.png,46.7703,51.2443

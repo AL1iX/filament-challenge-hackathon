@@ -1,0 +1,8 @@
+kind,fragments,truth_crossings,c_scored,dice,b_matched,b_false,b_missed,b_f1,false_points_paired,pred_mask_b_points_correct,pred_mask_b_points_wrong_pair,pred_mask_b_points_arm_count,pred_mask_b_points_arm_identity,pred_mask_b_points_missed_b,truth_mask_b_points_correct,truth_mask_b_points_wrong_pair,truth_mask_b_points_arm_count,truth_mask_b_points_arm_identity,truth_mask_b_points_missed_b,pred_mask_truth_points_correct,pred_mask_truth_points_wrong_pair,pred_mask_truth_points_arm_count,pred_mask_truth_points_arm_identity,pred_mask_truth_points_missed_b,truth_mask_truth_points_correct,truth_mask_truth_points_wrong_pair,truth_mask_truth_points_arm_count,truth_mask_truth_points_arm_identity,truth_mask_truth_points_missed_b,truth_arms_correct,truth_arms_wrong_pair,truth_arms_arm_count,truth_arms_arm_identity,truth_arms_missed_b
+all,48,48,48,0.7894680102346953,25,0,23,0.684931506849315,0,11,0,14,0,23,20,0,5,0,23,13,0,35,0,0,29,0,19,0,0,48,0,0,0,0
+clear,8,8,8,0.7535835082489138,8,0,0,1.0,0,3,0,5,0,0,8,0,0,0,0,3,0,5,0,0,8,0,0,0,0,8,0,0,0,0
+faint_arm,8,8,8,0.7548278017959819,2,0,6,0.4,0,0,0,2,0,6,0,0,2,0,6,0,0,8,0,0,5,0,3,0,0,8,0,0,0,0
+dark_gap,8,8,8,0.7631153001147346,5,0,3,0.7692307692307693,0,0,0,5,0,3,5,0,0,0,3,0,0,8,0,0,6,0,2,0,0,8,0,0,0,0
+curved,8,8,8,0.7724157035864998,7,0,1,0.9333333333333333,0,7,0,0,0,1,6,0,1,0,1,8,0,0,0,0,7,0,1,0,0,8,0,0,0,0
+close_crossings,8,16,16,0.8325300504949802,3,0,13,0.3157894736842105,0,1,0,2,0,13,1,0,2,0,13,2,0,14,0,0,3,0,13,0,0,16,0,0,0,0
+near_touch,8,0,0,0.8603356971670618,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

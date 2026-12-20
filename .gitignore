@@ -38,3 +38,14 @@ __pycache__/
 /Пилот B/static/out/
 /Пилот B/**/*.tif
 /Пилот B/**/*.tiff
+
+# Промежуточные рендеры и локальные материалы защиты
+/Пилот B/research/calibration/build*/
+/Пилот B/research/manuscript/proof/
+/Пилот B/research/revision/proof/
+/Пилот B/research/defense/
+/individual/
+/Индивидуальная анкета*.md
+/submission/out/
+/submission/input/
+/submission/S0055/

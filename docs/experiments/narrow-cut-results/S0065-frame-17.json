@@ -1,0 +1,13 @@
+{
+  "record": "S0065",
+  "frame": 17,
+  "crop_yx": [
+    76,
+    444
+  ],
+  "width_px": 56,
+  "recovered_true_vs_veto": 0,
+  "recovered_background_vs_veto": 0,
+  "cut_true_vs_ridge": 0,
+  "cut_background_vs_ridge": 1
+}

@@ -1,0 +1,42 @@
+{
+  "team_name": "Doomsday",
+  "members": [
+    {
+      "full_name": "Егор",
+      "group": null,
+      "responsible_for_submission": true,
+      "contribution": "Общая сдача и трек B. Доработка сегментации, детектор Static, выбор экспериментальных направлений, исследование временного контекста и подготовка решения с Codex."
+    },
+    {
+      "full_name": "Салават",
+      "group": null,
+      "responsible_for_submission": false,
+      "contribution": "Исходная сегментация и комитет моделей. Независимая сверка разметки, метрик и временного опыта, запуск B на Metal и CPU."
+    },
+    {
+      "full_name": "Денис",
+      "group": null,
+      "responsible_for_submission": false,
+      "contribution": "Проверка данных и Dice, восстановление разрывов, детектор B по маске и проверка объединения со Static. Исследование соединения ветвей C."
+    }
+  ],
+  "tracks": [
+    "B"
+  ],
+  "method": "Static: 16 three-frame heatmap networks and logistic peak selection",
+  "report_path": "report.md",
+  "run_instructions": "RUN.md",
+  "entrypoint": "run.py",
+  "repository": null,
+  "commit": null,
+  "artifacts": [
+    {
+      "filename": "weights/static.pt",
+      "sha256": "54fcc377436313a4b50257bb537f37a9b51305ae34626e679ac40d7e9e516331",
+      "size_bytes": 6578457,
+      "purpose": "16 frozen PointNet models bundled in this ZIP",
+      "path": "weights/static.pt"
+    }
+  ],
+  "examples": "examples/"
+}

@@ -1,0 +1,17 @@
+{
+  "seed": 508103,
+  "repeats": 8,
+  "frame": 2,
+  "weights_a": "cd62da9246c3f2338adec78950e075dfe92064045d5f4c32026009df18abff80",
+  "b_predictions_sha256": "e97a207cc0229281bd5f05c5d58db32f2a37e6cd8b3c549a95157a70a7e81275",
+  "previous_fragments_sha256": "20227f66e1555fb5cbf4cb8dd9b39816dcebf570c02ee5b588225cef0b764b2f",
+  "window_radii_px": [
+    9.0,
+    7.5,
+    6.0,
+    5.0,
+    4.0
+  ],
+  "neighbor_margin_px": 0.5,
+  "rule": "largest window with exactly four observed arms within nearest input point distance minus margin"
+}

@@ -1,0 +1,14 @@
+split,record,crossings,eligible,short_arm,other_excluded,with_previous,bend_correct_crossings,bend_wrong_crossings,bend_correct_pairs,bend_wrong_pairs,temporal_correct_crossings,temporal_wrong_crossings,temporal_correct_pairs,temporal_wrong_pairs,fixed,regressed,bidirectional_free_correct_crossings,bidirectional_free_wrong_crossings,bidirectional_free_correct_pairs,bidirectional_free_wrong_pairs,path_turns_correct_crossings,path_turns_wrong_crossings,path_turns_correct_pairs,path_turns_wrong_pairs,path_turns_fixes_bend,path_turns_regresses_bend,path_turns_fixes_temporal,path_turns_regresses_temporal,path_turns_fixes_bidirectional_free,path_turns_regresses_bidirectional_free,changed_pairing_from_control
+development,S0001,5,3,2,0,3,3,0,6,0,3,0,6,0,0,0,3,0,6,0,3,0,6,0,0,0,0,0,0,0,0
+development,S0018,8,3,5,0,3,3,0,6,0,3,0,6,0,0,0,3,0,6,0,3,0,6,0,0,0,0,0,0,0,0
+development,S0053,76,42,34,0,40,37,5,74,10,37,5,74,10,0,0,37,5,74,10,37,5,74,10,0,0,0,0,0,0,0
+development,S0067,257,170,87,0,163,129,41,258,82,133,37,266,74,7,3,128,42,256,84,129,41,258,82,2,2,4,8,1,0,1
+validation,S0005,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+validation,S0009,6,2,4,0,2,2,0,4,0,2,0,4,0,0,0,2,0,4,0,2,0,4,0,0,0,0,0,0,0,0
+validation,S0021,17,10,7,0,10,10,0,20,0,10,0,20,0,0,0,10,0,20,0,10,0,20,0,0,0,0,0,0,0,0
+validation,S0025,54,35,19,0,33,32,3,64,6,30,5,60,10,0,2,32,3,64,6,31,4,62,8,0,1,1,0,0,1,1
+validation,S0039,47,20,27,0,19,20,0,40,0,20,0,40,0,0,0,20,0,40,0,19,1,38,2,0,1,0,1,0,1,1
+validation,S0047,22,15,7,0,15,8,7,16,14,8,7,16,14,0,0,8,7,16,14,8,7,16,14,0,0,0,0,0,0,0
+validation,S0055,185,138,47,0,134,68,70,136,140,70,68,140,136,4,2,67,71,134,142,67,71,134,142,1,2,2,5,1,1,2
+validation,S0060,104,66,38,0,65,61,5,122,10,60,6,120,12,0,1,60,6,120,12,57,9,114,18,0,4,0,3,0,3,3
+validation,S0065,195,117,78,0,115,81,36,162,72,82,35,164,70,1,0,81,36,162,72,79,38,158,76,0,2,0,3,0,2,2

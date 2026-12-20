@@ -1,0 +1,25 @@
+{
+  "criterion": "most correct development crossings; smaller positive weight on ties",
+  "ablation": "same evidence weight as the penalized variant",
+  "eligible": 218,
+  "minimum_bend_correct": 172,
+  "brightness_correct": 176,
+  "correct_crossings_by_weight": {
+    "joint": {
+      "0.35": 161,
+      "0.7": 144,
+      "1.4": 115,
+      "2.8": 100
+    },
+    "no_penalty": {
+      "0.35": 165,
+      "0.7": 141,
+      "1.4": 106,
+      "2.8": 89
+    }
+  },
+  "selected_weights": {
+    "joint": 0.35,
+    "no_penalty": 0.35
+  }
+}

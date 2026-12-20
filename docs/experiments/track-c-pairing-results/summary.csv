@@ -1,0 +1,3 @@
+split,crossings,eligible,short_arm,other_excluded,with_previous,bend_correct_crossings,bend_wrong_crossings,bend_correct_pairs,bend_wrong_pairs,temporal_correct_crossings,temporal_wrong_crossings,temporal_correct_pairs,temporal_wrong_pairs,fixed,regressed
+development,346,122,224,0,116,94,28,188,56,99,23,198,46,7,2
+validation,632,223,409,0,215,144,79,288,158,147,76,294,152,5,2

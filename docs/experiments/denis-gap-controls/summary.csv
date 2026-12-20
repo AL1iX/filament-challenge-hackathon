@@ -1,0 +1,5 @@
+kind,examples,target_joins,bridges,bright100,ends,ends80,ends100
+continuous,100,100,86,77,86,86,77
+dim_center,100,100,86,1,86,66,1
+parallel,100,0,94,0,87,0,0
+separate_ends,100,0,86,0,86,0,0
