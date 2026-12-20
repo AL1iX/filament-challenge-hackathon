@@ -1,0 +1,30 @@
+{
+  "seed": 508104,
+  "training": [
+    "S0001",
+    "S0018",
+    "S0053",
+    "S0067"
+  ],
+  "validation": [
+    "S0005",
+    "S0009",
+    "S0021",
+    "S0025",
+    "S0039",
+    "S0047",
+    "S0055",
+    "S0060",
+    "S0065"
+  ],
+  "cutoffs": [
+    0.5,
+    0.65,
+    0.8
+  ],
+  "selected": "edge80",
+  "criterion": "prefer no increase in joins or gaps vs Egor, then highest OOF mean Dice, then higher cutoff",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.4",
+  "features": 58
+}

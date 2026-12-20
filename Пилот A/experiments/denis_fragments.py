@@ -13,7 +13,7 @@ from track_abc_audit import outcome, anonymous_arms, polylines, write_rows
 from track_abc_fragments import FRAME, fragments
 
 
-def run(output):
+def run(output, edge=None):
     source = ROOT / "docs/experiments/track-abc-results"
     with (source/"pairing.csv").open(encoding="utf-8",newline="") as f:
         points = list(csv.DictReader(f))
@@ -24,6 +24,12 @@ def run(output):
     torch.set_num_threads(3)
     cpu = torch.device("cpu")
     net = cuda_unet.load_model(EGOR_WEIGHTS,cpu)
+    if edge:
+        from denis_edge import load_model, predict as refine
+        from predict_unet import COMMITTEE_WEIGHTS, load_model as load_committee
+        from train_unet import probabilities
+        committee = [load_committee(p,cpu) for p in COMMITTEE_WEIGHTS]
+        params, cut = load_model(edge)
     records, summary = [], []
     for name, kind, seed, raw, truth, tracks in fragments():
         base, extended, prob = predict(net,raw,cpu)
@@ -31,8 +37,12 @@ def run(output):
             raise ValueError(name)
         ref = truth[FRAME]
         curves = list(polylines(tracks[FRAME]))
-        for method,mask in (("egor",base[FRAME]),("threshold50",base[FRAME] | (prob[FRAME]>=.50)),
-                            ("ridge50",extended[FRAME])):
+        variants = dict(egor=base[FRAME],threshold50=base[FRAME] | (prob[FRAME]>=.50),
+                        ridge50=extended[FRAME])
+        if edge:
+            mask2 = np.mean([probabilities(m,raw,cpu) for m in committee],axis=0)>=.65
+            variants["edge"] = refine(raw,base,mask2,params,cut)[FRAME]
+        for method,mask in variants.items():
             dice = 2*np.count_nonzero(mask & ref)/(int(mask.sum())+int(ref.sum()))
             skeleton = skeletonize(mask)
             counts = Counter()
@@ -50,7 +60,7 @@ def run(output):
                 counts[decision] += 1
             records.append(dict(fragment=name,kind=kind,method=method,dice=dice,**{
                 k:counts[k] for k in ("correct","missed_b","arm_count","arm_identity","wrong_pair")}))
-    for method in ("egor","threshold50","ridge50"):
+    for method in variants:
         part = [r for r in records if r["method"] == method]
         summary.append(dict(method=method,dice=np.mean([r["dice"] for r in part]),
                             **{k:sum(r[k] for r in part) for k in list(records[0])[4:]}))
@@ -63,4 +73,6 @@ def run(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,required=True)
-    run(parser.parse_args().output)
+    parser.add_argument("--edge",type=Path,help="Also evaluate the frozen boundary classifier")
+    args = parser.parse_args()
+    run(args.output,args.edge)

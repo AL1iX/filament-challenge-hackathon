@@ -1,0 +1,4 @@
+record,frame,x,y,components_and_overlaps,new_gt_pairs,frame_component_ids,in_standard_pairs
+S0025,18,511,392,"[(29, 19, []), (30, 50, [])]",0,[],0
+S0055,28,235,158,"[(15, 12, []), (17, 24, [])]",0,[],0
+S0060,14,256,208,"[(17, 12, [16]), (18, 18, [16])]",0,[],0
